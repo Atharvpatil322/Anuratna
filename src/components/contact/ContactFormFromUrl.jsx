@@ -1,0 +1,22 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import ContactForm from "./ContactForm";
+import { enquiryPathways } from "@/content/contact";
+import { getProduct } from "@/content/products";
+
+/**
+ * Pre-fills the form from links such as /contact?type=b2b&product=garlic-powder.
+ * Rendered inside <Suspense> so the page stays statically generated; the
+ * fallback is the same form with default values.
+ */
+export default function ContactFormFromUrl() {
+  const params = useSearchParams();
+  const type = params.get("type");
+  const product = params.get("product");
+
+  const pathway = enquiryPathways[type] ? type : "b2c";
+  const productSlug = getProduct(product)?.slug ?? null;
+
+  return <ContactForm key={`${pathway}-${productSlug}`} initialPathway={pathway} initialProduct={productSlug} />;
+}
