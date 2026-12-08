@@ -3,9 +3,10 @@ export const enquiryPathways = {
   b2b: {
     value: "b2b",
     label: "Business enquiry",
-    description: "Wholesale, distribution, partnerships and food-service supply.",
+    description: "Wholesale, export & import, distribution, partnerships and food-service supply.",
     types: [
       { value: "wholesale", label: "Wholesale / bulk supply" },
+      { value: "export", label: "Export / import" },
       { value: "distribution", label: "Distribution" },
       { value: "partnership", label: "Partnership" },
       { value: "product", label: "Product information" },

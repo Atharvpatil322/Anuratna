@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Pending from "@/components/ui/Pending";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
 import { enquiryPaths, mainNav, site } from "@/content/site";
 import { products } from "@/content/products";
@@ -20,8 +21,8 @@ function FooterLink({ href, children }) {
 }
 
 function ContactLines() {
-  const { email, phone, address } = site.contact;
-  if (!email && !phone && !address) {
+  const { email, phone, whatsapp, address } = site.contact;
+  if (!email && !phone && !whatsapp && !address) {
     return <Pending>Contact details to be confirmed</Pending>;
   }
   return (
@@ -36,6 +37,20 @@ function ContactLines() {
         <li className="flex items-start gap-2.5">
           <Phone aria-hidden="true" className="mt-1 size-4 shrink-0 text-terracotta" strokeWidth={1.5} />
           <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-chilli">{phone}</a>
+        </li>
+      )}
+      {whatsapp && (
+        <li className="flex items-start gap-2.5">
+          <MessageCircle aria-hidden="true" className="mt-1 size-4 shrink-0 text-terracotta" strokeWidth={1.5} />
+          <a
+            href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-chilli"
+          >
+            {whatsapp === phone ? "Chat on WhatsApp" : `WhatsApp ${whatsapp}`}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </li>
       )}
       {address && (
@@ -70,7 +85,8 @@ export default function Footer() {
                 className="h-auto w-56"
               />
             </Link>
-            <p className="mt-6 max-w-xs font-display text-xl italic text-ink-soft">{site.tagline}</p>
+            <p className="mt-6 max-w-xs font-display text-xl italic text-ink-soft">{site.motto}</p>
+            <SocialLinks className="mt-6" />
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
@@ -117,7 +133,7 @@ export default function Footer() {
           <p>
             © {year} {site.legalName ?? site.name}. All rights reserved.
           </p>
-          <p>{site.descriptor}</p>
+          <p>{site.category}</p>
         </div>
       </Container>
     </footer>

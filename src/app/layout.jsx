@@ -66,6 +66,11 @@ const organizationSchema = {
       name: site.name,
       url: absoluteUrl("/"),
       logo: absoluteUrl("/images/brand/anuratna-logo.png"),
+      slogan: site.motto,
+      ...(site.contact.email && { email: site.contact.email }),
+      ...(site.contact.phone && { telephone: site.contact.phone.replace(/\s+/g, "") }),
+      ...(site.contact.address && { address: site.contact.address }),
+      ...(site.social.some((p) => p.href) && { sameAs: site.social.filter((p) => p.href).map((p) => p.href) }),
     },
     {
       "@type": "WebSite",

@@ -4,6 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Pending from "@/components/ui/Pending";
+import SocialLinks, { getSocialProfiles } from "@/components/ui/SocialLinks";
 import MotifList from "@/components/ui/MotifList";
 import PageHeader from "@/components/sections/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
@@ -72,10 +73,10 @@ export default function ContactPage() {
           <aside className="space-y-12 lg:col-span-5 xl:col-span-4">
             <div className="border-t-2 border-chilli pt-6">
               <Eyebrow rules="none">For businesses</Eyebrow>
-              <h2 className="mt-3 text-3xl">Wholesale, distribution & partnerships</h2>
+              <h2 className="mt-3 text-3xl">Wholesale, export & partnerships</h2>
               <p className="mt-3 text-ink-soft">
-                Restaurants, caterers, retailers, distributors and food manufacturers — choose <em>Business enquiry</em>{" "}
-                and share your products, quantities and packaging needs.
+                Importers, distributors, retailers, restaurants and food manufacturers, in India and worldwide — choose{" "}
+                <em>Business enquiry</em> and share your products, quantities, packaging needs and destination.
               </p>
             </div>
             <div className="border-t-2 border-olive pt-6">
@@ -91,6 +92,12 @@ export default function ContactPage() {
                 <ContactDetails />
               </div>
             </div>
+            {getSocialProfiles().length > 0 && (
+              <div className="border-t border-line pt-6">
+                <h2 className="text-2xl">Follow us</h2>
+                <SocialLinks variant="list" className="mt-5" />
+              </div>
+            )}
             <div className="border-t border-line pt-6">
               <h2 className="text-2xl">Our spices</h2>
               <MotifList

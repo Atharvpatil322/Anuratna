@@ -12,7 +12,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   absoluteTitle: "Anuratna — Premium Indian Ginger, Garlic & Chilli Powders",
   description:
-    "Anuratna offers ginger powder, garlic powder and red chilli powder — premium Indian spices for home kitchens, retailers and food businesses. Enquire today.",
+    "Anuratna offers ginger, garlic and red chilli powders — premium Indian spices for home kitchens, food businesses and importers worldwide. Enquire today.",
   path: "/",
 });
 

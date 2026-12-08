@@ -32,7 +32,7 @@ export const intro = {
   title: "Three spices. Countless stories.",
   body: [
     "Ginger, garlic and red chilli sit at the heart of Indian cooking — in tadkas and marinades, chutneys and curries, from everyday dal to festive feasts.",
-    "Anuratna brings these three essentials to you as ready-to-use powders, so their flavour is always within easy reach — whether you are cooking for your family or sourcing for a restaurant, a retail shelf or a distribution network.",
+    "Anuratna brings these three essentials to you as ready-to-use powders, so their flavour is always within easy reach — whether you are cooking for your family or sourcing for a restaurant, a retail shelf or a distribution network, in India or overseas.",
   ],
 };
 
@@ -50,7 +50,7 @@ export const story = {
     "Every spice carries a story — of the land it grows in, the season it is harvested, and the generations of cooks who have trusted it to bring a dish to life.",
     "Anuratna exists to honour that story and to bring it, simply and honestly, to your kitchen.",
   ],
-  quote: "A story in every spice.",
+  quote: "Rooted in India. Trusted Worldwide.",
   cta: { label: "Discover Our Story", href: "/about" },
   // Used when NEXT_PUBLIC_STORY_VIDEO_URL is set (see .env.example).
   image: {
@@ -111,8 +111,8 @@ export const enquiry = {
   paths: [
     {
       audience: "For businesses",
-      title: "Wholesale, distribution & partnerships",
-      body: "Restaurants, caterers, retailers, distributors and food manufacturers — tell us what you need.",
+      title: "Wholesale, export & partnerships",
+      body: "Importers, distributors, retailers, restaurants and food manufacturers — in India and worldwide — tell us what you need.",
       cta: { label: "Make a business enquiry", href: "/contact?type=b2b" },
     },
     {

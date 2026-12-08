@@ -28,10 +28,10 @@ export const about = {
       "In Indian kitchens, spices are never just ingredients. They carry memories of family meals, regional recipes and techniques passed from one generation of cooks to the next.",
       "Anuratna began with a simple idea: to honour that heritage by offering a small range of everyday spices, done with care and labelled honestly — so home cooks and food businesses alike know exactly what they are using.",
     ],
+    founders: "Swapnil Bambale, Founder & CEO",
+    location: "Pune, Maharashtra, India",
     // To be supplied by Anuratna:
     foundingYear: null,
-    founders: null,
-    location: null,
     sourcing: null,
   },
 

@@ -10,9 +10,13 @@ export const site = {
   descriptor: "Premium Indian Spices",
   logoTagline: "Global Exports and Imports",
   tagline: "Pure. Natural. Authentic.",
+  // Company lines from the business card: the motto sits in the footer and
+  // the homepage story section; the category in the footer.
+  motto: "Rooted in India. Trusted Worldwide.",
+  category: "Spices & Agricultural Products",
   headline: "A Story in Every Spice.",
   description:
-    "Anuratna brings you ginger, garlic and red chilli powders — premium Indian spices for home kitchens, retailers and food businesses.",
+    "Anuratna brings you ginger, garlic and red chilli powders — premium Indian spices for home kitchens, retailers, food businesses and importers worldwide.",
   locale: "en_IN",
 
   /**
@@ -29,16 +33,31 @@ export const site = {
   foundingYear: null,
   contact: {
     email: "sales@anuratna.com",
-    phone: null,
-    whatsapp: null,
-    address: null,
+    phone: "+91 82374 41955",
+    whatsapp: "+91 82374 41955",
+    address: "Pune, Maharashtra, India",
   },
-  social: {
-    instagram: null,
-    facebook: null,
-    linkedin: null,
-    youtube: null,
-  },
+  /**
+   * Social profiles, shown in this order in the footer and on the Contact page.
+   * `href: null` = profile not live yet: shown as a "coming soon" placeholder
+   * while `showPlaceholders` is true, hidden otherwise.
+   * `network` picks the icon: instagram | linkedin | facebook.
+   */
+  social: [
+    {
+      network: "instagram",
+      label: "Instagram",
+      handle: "@anuratna_exim",
+      href: "https://www.instagram.com/anuratna_exim/",
+    },
+    {
+      network: "linkedin",
+      label: "LinkedIn",
+      handle: "linkedin.com/company/anuratna",
+      href: "https://www.linkedin.com/company/anuratna/",
+    },
+    { network: "facebook", label: "Facebook", handle: "Anuratna EXIM", href: null },
+  ],
 };
 
 export const mainNav = [
