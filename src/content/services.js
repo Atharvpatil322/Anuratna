@@ -116,6 +116,7 @@ export const audiences = [
   "Wholesalers and traders",
   "Food manufacturers and processors",
   "Retailers and supermarket chains",
+  "Private-label businesses",
   "Restaurants, caterers and food service",
   "Businesses in India sourcing from abroad",
 ];

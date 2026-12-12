@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { getGaId } from "@/lib/analytics";
 import { site } from "@/content/site";
+import { about } from "@/content/about";
 import { absoluteUrl, getSiteUrl, isIndexable } from "@/lib/site-url";
 import { defaultOgImage } from "@/lib/seo";
 
@@ -66,6 +67,7 @@ const organizationSchema = {
       name: site.name,
       alternateName: site.fullName,
       ...(site.legalName && { legalName: site.legalName }),
+      founder: { "@type": "Person", name: about.founder.name, jobTitle: about.founder.role },
       description: site.description,
       url: absoluteUrl("/"),
       logo: absoluteUrl("/images/brand/anuratna-logo.png"),

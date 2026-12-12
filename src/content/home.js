@@ -101,7 +101,7 @@ export const enquiry = {
     {
       audience: "For businesses",
       title: "Sourcing, export & import",
-      body: "Importers, distributors, wholesalers, retailers and food manufacturers, in India and worldwide: tell us what you need.",
+      body: "Importers, distributors, wholesalers, food manufacturers, retailers and private-label businesses, in India and worldwide: tell us what you need.",
       cta: { label: "Make a business enquiry", href: "/contact?type=b2b" },
     },
     {

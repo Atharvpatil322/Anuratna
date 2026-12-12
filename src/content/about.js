@@ -14,15 +14,39 @@
  * history are left as `null` and render as placeholders until Anuratna
  * supplies them.
  *
- * REVIEW: `header.intro` and the `storyElements` descriptions are drafts
+ * REVIEW: the `positioning.title` heading and the `storyElements` descriptions are drafts
  * written from the brief. Anuratna should approve or replace them.
  */
 export const about = {
+  // `header` and `positioning` are Anuratna's own "About Us – Company
+  // Positioning" copy (brand brief, section 5), used as supplied. The
+  // structured approach (sentence 2) is also listed as four points.
   header: {
     eyebrow: "About Us",
-    title: "An Indian trade partner for the world",
+    title: "Your Global Sourcing and Trading Partner",
     intro:
-      "Anuratna Global Exports and Imports is an India-based international trading, sourcing, export and import company. We begin with spices and agricultural products, and we are built to grow into new categories.",
+      "Anuratna Global Exports and Imports is an India-based international trading company specializing in product sourcing, exports, imports and supply chain management.",
+  },
+
+  positioning: {
+    eyebrow: "Who We Are",
+    title: "Connecting global buyers with reliable producers",
+    body: [
+      "We work towards connecting global buyers with reliable producers and suppliers through a structured approach to sourcing, quality assurance, commercial management and logistics coordination.",
+      "Our initial focus is on Indian spices and agricultural products, with plans to progressively expand into additional food and non-food product categories based on international market demand.",
+      "With a combination of local sourcing knowledge and global industry experience, Anuratna is committed to building transparent, dependable and mutually beneficial trade relationships.",
+    ],
+    approach: {
+      title: "Our structured approach",
+      items: [
+        { icon: "sourcing", label: "Sourcing" },
+        { icon: "quality", label: "Quality assurance" },
+        { icon: "commercial", label: "Commercial management" },
+        { icon: "logistics", label: "Logistics coordination" },
+      ],
+    },
+    closing:
+      "Whether you are an importer, distributor, wholesaler, food manufacturer, retailer or private-label business, we aim to become your trusted partner in international trade.",
   },
 
   story: {
@@ -40,12 +64,50 @@ export const about = {
       "Through our export operations, we aim to introduce carefully sourced Indian products to buyers across the world. Through our import operations, we seek to bring quality products and new business opportunities from international markets to India.",
       "Our journey begins with spices and agricultural products, with a long-term ambition to build a diversified global trading company that creates value for farmers, producers, suppliers and customers across borders.",
     ],
-    founders: "Swapnil Bambale, Founder & CEO",
     location: "Pune, Maharashtra, India",
     categories: "Spices & Agricultural Products",
     // To be supplied by Anuratna:
     foundingYear: null,
     sourcing: null,
+  },
+
+  /**
+   * Founder profile and story (brand brief, section 6). `body` and `closing`
+   * are Anuratna's own copy, used as supplied (one grammar fix: "a
+   * fast-growing American startups" now reads "fast-growing American
+   * startups"). Organisation names appear as plain text only, without logos.
+   */
+  founder: {
+    eyebrow: "Our Founder",
+    title: "The Vision Behind Anuratna",
+    name: "Swapnil Bambale",
+    role: "Founder & CEO",
+    company: "Anuratna Global Exports and Imports",
+    initials: "SB",
+    // To be supplied by Anuratna: a portrait, e.g.
+    // { src: "/images/about/swapnil-bambale.webp", alt: "Swapnil Bambale, Founder & CEO of Anuratna" }
+    photo: null,
+    stats: [
+      { value: "9+ years", label: "of professional experience" },
+      { value: "India & USA", label: "Experience across two markets" },
+    ],
+    body: [
+      "Swapnil Bambale founded Anuratna with a passion for international trade, entrepreneurship and creating global opportunities for Indian products.",
+      "With over nine years of professional experience across India and the United States, Swapnil brings expertise in strategic sourcing, global supply chain management, supplier development, commercial negotiations and international business operations.",
+      "His professional journey includes working with globally recognized organizations such as Tesla, Lucid Motors and Bharat Petroleum, along with the experience of working in fast-growing American startups.",
+      "Having worked in highly demanding global supply chain environments, Swapnil recognized the opportunity to apply international sourcing standards, structured supplier development practices and commercial discipline to India’s agricultural and trading ecosystem.",
+    ],
+    closing: "His ambition is driven by a desire to build a business that connects local opportunities with global markets.",
+
+    // Founder's message, in Swapnil's own words (brand brief, section 6).
+    message: {
+      eyebrow: "A Message from Our Founder",
+      paragraphs: [
+        "Having worked across India and the United States, I have witnessed the importance of quality, trust, transparency and strong supplier relationships in global business.",
+        "India has tremendous potential to serve international markets. Through Anuratna, my vision is to combine our local strengths with global business practices and create meaningful opportunities for farmers, producers and business partners.",
+        "I want Anuratna to become a name that customers worldwide associate with reliability, integrity and long-term partnerships.",
+      ],
+    },
   },
 
   /** The four elements the story communicates (brand brief, section 3). */

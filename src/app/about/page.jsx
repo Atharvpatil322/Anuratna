@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Globe, Route, Sprout, Wheat } from "lucide-react";
+import { BriefcaseBusiness, Globe, Quote, Route, Search, ShieldCheck, Sprout, Truck, Wheat } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -12,26 +12,28 @@ import EnquiryBand from "@/components/sections/EnquiryBand";
 import { createMetadata } from "@/lib/seo";
 import { about } from "@/content/about";
 import { enquiry } from "@/content/home";
-import { site } from "@/content/site";
+import { enquiryPaths, site } from "@/content/site";
 
 export const metadata = createMetadata({
-  title: "About Us — An Indian Trade Partner for the World",
+  title: "About Us — Your Global Sourcing and Trading Partner",
   description:
-    "Our story: Anuratna Global Exports and Imports bridges local producers in India and international markets, beginning with spices and agricultural products.",
+    "Anuratna Global Exports and Imports is an India-based international trading company specializing in product sourcing, exports, imports and supply chain management.",
   path: "/about",
 });
 
 const elementIcons = { roots: Sprout, producers: Wheat, supply: Route, trade: Globe };
+const approachIcons = { sourcing: Search, quality: ShieldCheck, commercial: BriefcaseBusiness, logistics: Truck };
 
 const pendingFacts = [
   ["Founded", about.story.foundingYear],
-  ["Founders", about.story.founders],
+  ["Founder", `${about.founder.name}, ${about.founder.role}`],
   ["Based in", about.story.location],
   ["Product categories", about.story.categories],
   ["Sourcing regions", about.story.sourcing],
 ];
 
 export default function AboutPage() {
+  const { founder } = about;
   const knownFacts = pendingFacts.filter(([, v]) => v);
   const showFacts = knownFacts.length > 0 || site.showPlaceholders;
 
@@ -39,18 +41,59 @@ export default function AboutPage() {
     <>
       <PageHeader breadcrumbs={[{ name: "About Us", href: "/about" }]} {...about.header} />
 
+      {/* ---------- Company positioning ----------
+          First section after the header: rendered immediately (no reveal). */}
+      <section aria-labelledby="positioning-title" className="bg-cream py-20 sm:py-28">
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionHeading id="positioning-title" eyebrow={about.positioning.eyebrow} title={about.positioning.title} />
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft">
+                {about.positioning.body.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-8">
+              <div className="border-t-2 border-gold bg-sand/50 p-8 sm:p-10">
+                <h3 className="text-3xl">{about.positioning.approach.title}</h3>
+                <ul className="mt-6 divide-y divide-line">
+                  {about.positioning.approach.items.map(({ icon, label }) => {
+                    const Icon = approachIcons[icon] ?? Search;
+                    return (
+                      <li key={label} className="flex items-center gap-4 py-4">
+                        <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-cream">
+                          <Icon aria-hidden="true" className="size-5 text-terracotta" strokeWidth={1.5} />
+                        </span>
+                        <span className="font-display text-2xl text-ink">{label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-20 max-w-4xl border-t border-line pt-14 text-center">
+            <p className="font-display text-3xl leading-snug text-ink sm:text-4xl">{about.positioning.closing}</p>
+            <LinkButton href={enquiryPaths.b2b.href} size="lg" className="mt-10">
+              Make a business enquiry
+            </LinkButton>
+          </div>
+        </Container>
+      </section>
+
       {/* ---------- Story ---------- */}
-      <section aria-labelledby="story-title" className="bg-cream py-20 sm:py-28">
+      <section aria-labelledby="story-title" className="paper border-y border-line py-20 sm:py-28">
         <Container className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* First section after the header: visible immediately, image preloaded.
-              The image stays in view beside the longer story text on large screens. */}
-          <Reveal disabled className="lg:sticky lg:top-28 lg:col-span-5">
+          {/* The image stays in view beside the longer story text on large screens. */}
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
               <Image
                 src={about.story.image.src}
                 alt={about.story.image.alt}
                 fill
-                preload
                 sizes="(min-width: 1024px) 38vw, 92vw"
                 className="object-cover object-[60%_center]"
               />
@@ -58,7 +101,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <Reveal disabled className="lg:col-span-6 lg:col-start-7">
+          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
             <SectionHeading id="story-title" eyebrow={about.story.eyebrow} title={about.story.title} />
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-soft">
               {about.story.body.map((p, i) => (
@@ -78,6 +121,104 @@ export default function AboutPage() {
                 ))}
               </dl>
             )}
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ---------- Founder ---------- */}
+      <section aria-labelledby="founder-title" className="bg-cream py-20 sm:py-28">
+        <Container className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-4">
+            <figure className="mx-auto max-w-sm">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-leaf">
+                {founder.photo ? (
+                  <Image
+                    src={founder.photo.src}
+                    alt={founder.photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 384px"
+                    className="object-cover"
+                  />
+                ) : (
+                  // Monogram until a portrait is supplied (about.founder.photo).
+                  <div aria-hidden="true" className="flex size-full items-center justify-center">
+                    <span className="font-display text-8xl tracking-wide text-gold-light">{founder.initials}</span>
+                  </div>
+                )}
+                <div aria-hidden="true" className="absolute inset-3 rounded-t-full border border-gold-light/50" />
+              </div>
+              <figcaption className="mt-6 text-center">
+                <span className="block font-display text-3xl text-ink">{founder.name}</span>
+                <span className="mt-1 block text-sm font-medium tracking-eyebrow text-terracotta uppercase">
+                  {founder.role}
+                </span>
+                <span className="mt-1 block text-ink-soft">{founder.company}</span>
+                {!founder.photo && (
+                  <span className="mt-4 block">
+                    <Pending>Founder photo to be supplied</Pending>
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
+            <SectionHeading id="founder-title" eyebrow={founder.eyebrow} title={founder.title} />
+
+            <ul className="mt-8 grid grid-cols-2 gap-6 border-y border-line py-6">
+              {founder.stats.map((stat) => (
+                <li key={stat.value}>
+                  <span className="block font-display text-4xl text-chilli">{stat.value}</span>
+                  <span className="mt-1 block text-sm text-ink-soft">{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
+              {founder.body.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+
+            <p className="mt-10 border-l-2 border-gold pl-6 font-display text-2xl leading-snug text-ink italic sm:text-3xl">
+              {founder.closing}
+            </p>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ---------- Founder's message ---------- */}
+      <section aria-labelledby="message-title" className="relative overflow-hidden bg-leaf py-20 text-cream sm:py-28">
+        <LeafSprig className="pointer-events-none absolute -top-8 -right-8 h-80 rotate-[24deg] text-gold-light/15 max-md:hidden" />
+        <Container size="narrow" className="relative">
+          <Reveal>
+            <Eyebrow as="h2" rules="both" tone="light" className="justify-center font-sans">
+              <span id="message-title">{founder.message.eyebrow}</span>
+            </Eyebrow>
+            <figure className="mt-10">
+              <Quote aria-hidden="true" className="mx-auto size-10 rotate-180 text-gold-light" strokeWidth={1.25} />
+              <blockquote className="mt-8 space-y-6 text-center font-display text-2xl leading-snug text-cream sm:text-3xl">
+                {founder.message.paragraphs.map((p, i) => (
+                  <p key={p.slice(0, 24)} className={i === founder.message.paragraphs.length - 1 ? "text-gold-light italic" : undefined}>
+                    {p}
+                  </p>
+                ))}
+              </blockquote>
+              <figcaption className="mt-12 flex items-center justify-center gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-gold-light/50 font-display text-xl text-gold-light"
+                >
+                  {founder.initials}
+                </span>
+                <span className="text-left">
+                  <span className="block font-display text-2xl text-cream">{founder.name}</span>
+                  <span className="block text-sm tracking-wide text-cream/75">
+                    {founder.role}, {founder.company}
+                  </span>
+                </span>
+              </figcaption>
+            </figure>
           </Reveal>
         </Container>
       </section>

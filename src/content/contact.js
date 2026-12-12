@@ -32,6 +32,7 @@ export const businessTypes = [
   "Wholesaler / trader",
   "Food manufacturer / processor",
   "Retailer / supermarket",
+  "Private-label business",
   "Restaurant / catering",
   "Grower / supplier",
   "Other",
