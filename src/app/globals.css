@@ -91,6 +91,12 @@
     border-radius: 2px;
   }
 
+  /* On dark bands (leaf green, ink brown, chilli red) the chilli outline is
+     hard to see: use gold instead. */
+  :where(.bg-leaf, .bg-ink, .bg-chilli) :focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+
   /* Native modal backdrop for the mobile menu */
   dialog::backdrop {
     background: rgb(58 35 24 / 0.35);

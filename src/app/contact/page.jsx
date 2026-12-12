@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { LinkButton } from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Pending from "@/components/ui/Pending";
@@ -10,7 +11,7 @@ import PageHeader from "@/components/sections/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactFormFromUrl from "@/components/contact/ContactFormFromUrl";
 import { createMetadata } from "@/lib/seo";
-import { site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { products, productHref } from "@/content/products";
 
 export const metadata = createMetadata({
@@ -25,22 +26,28 @@ function ContactDetails() {
   const rows = [
     email && { icon: Mail, label: "Email", value: email, href: `mailto:${email}` },
     phone && { icon: Phone, label: "Phone", value: phone, href: `tel:${phone.replace(/\s+/g, "")}` },
-    whatsapp && { icon: MessageCircle, label: "WhatsApp", value: whatsapp, href: `https://wa.me/${whatsapp.replace(/\D/g, "")}` },
+    // The number itself is not shown: visitors start a chat instead.
+    whatsapp && { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: whatsappHref(), external: true },
     address && { icon: MapPin, label: "Address", value: address },
   ].filter(Boolean);
 
-  if (!rows.length) return <Pending>Email, phone and address to be confirmed</Pending>;
+  if (!rows.length) return <Pending>Email, WhatsApp and address to be confirmed</Pending>;
 
   return (
     <ul className="space-y-4">
-      {rows.map(({ icon: Icon, label, value, href }) => (
+      {rows.map(({ icon: Icon, label, value, href, external }) => (
         <li key={label} className="flex gap-3">
           <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-terracotta" strokeWidth={1.5} />
           <div>
             <p className="text-xs font-medium tracking-eyebrow text-ink-soft uppercase">{label}</p>
             {href ? (
-              <a href={href} className="text-ink hover:text-chilli">
+              <a
+                href={href}
+                className="text-ink hover:text-chilli"
+                {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+              >
                 {value}
+                {external && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             ) : (
               <address className="text-ink not-italic">{value}</address>
@@ -71,6 +78,24 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-12 lg:col-span-5 xl:col-span-4">
+            {whatsappHref() && (
+              <div className="border-t-2 border-leaf pt-6">
+                <Eyebrow rules="none">WhatsApp</Eyebrow>
+                <h2 className="mt-3 text-3xl">Prefer to chat?</h2>
+                <p className="mt-3 text-ink-soft">
+                  Message us on WhatsApp for a quick conversation about your products, quantities and destination.
+                </p>
+                <LinkButton
+                  href={whatsappHref()}
+                  variant="secondary"
+                  className="mt-6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </LinkButton>
+              </div>
+            )}
             <div className="border-t-2 border-chilli pt-6">
               <Eyebrow rules="none">For businesses</Eyebrow>
               <h2 className="mt-3 text-3xl">Sourcing, export & import</h2>

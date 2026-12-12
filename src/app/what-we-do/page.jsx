@@ -56,9 +56,9 @@ export default function WhatWeDoPage() {
         </Container>
       </section>
 
-      <NumberedPoints id="strengths-title" eyebrow="Why Anuratna" title="Why partners choose us" points={strengths} className="paper" />
+      <NumberedPoints id="strengths-title" eyebrow="Why Anuratna" title="Why partners choose us" points={strengths} theme="ink" />
 
-      <EnquiryBand {...enquiry} waveFrom="paper" />
+      <EnquiryBand {...enquiry} waveFrom="bg-ink" />
     </>
   );
 }

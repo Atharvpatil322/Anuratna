@@ -27,7 +27,7 @@ export default function HomePage() {
       <FarmerConnections />
       <TradeServices />
       <FeaturedProducts />
-      <NumberedPoints id="strengths-title" {...strengthsIntro} points={strengths} className="paper" />
+      <NumberedPoints id="strengths-title" {...strengthsIntro} points={strengths} theme="paper" />
       <ProcessSteps id="journey-title" {...journey} steps={tradeProcess} className="bg-cream" />
       <BrandStory />
       <JournalPreview />

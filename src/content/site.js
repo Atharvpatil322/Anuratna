@@ -37,7 +37,10 @@ export const site = {
   foundingYear: null,
   contact: {
     email: "sales@anuratna.com",
-    phone: "+91 82374 41955",
+    // The phone number is deliberately not shown on the site: visitors reach
+    // Anuratna on WhatsApp instead (shown as "Chat on WhatsApp", without the
+    // number). Set `phone` only if a number should be displayed publicly.
+    phone: null,
     whatsapp: "+91 82374 41955",
     address: "Pune, Maharashtra, India",
   },
@@ -93,3 +96,16 @@ export const enquiryPaths = {
     href: "/contact?type=b2c",
   },
 };
+
+/** Opening message pre-filled when a visitor starts a WhatsApp chat. */
+export const whatsappGreeting = "Hello Anuratna, I’d like to make an enquiry.";
+
+/**
+ * WhatsApp chat link for `site.contact.whatsapp`, or null if none is set.
+ * The number is part of the link (WhatsApp needs it) but is never displayed.
+ */
+export function whatsappHref(text = whatsappGreeting) {
+  const digits = site.contact.whatsapp?.replace(/\D/g, "");
+  if (!digits) return null;
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}

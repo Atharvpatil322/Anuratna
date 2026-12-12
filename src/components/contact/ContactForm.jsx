@@ -76,7 +76,7 @@ function Field({ id, label, required, error, hint, children }) {
  * Enquiry form with separate business (B2B) and personal (B2C) pathways.
  * A success message is shown only after Static Forms confirms the submission.
  */
-export default function ContactForm({ initialPathway = "b2c", initialProduct = null }) {
+export default function ContactForm({ initialPathway = "b2b", initialProduct = null }) {
   const uid = useId();
   const id = (name) => `${uid}-${name}`;
   const formRef = useRef(null);

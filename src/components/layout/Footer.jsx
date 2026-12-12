@@ -5,7 +5,7 @@ import Container from "@/components/ui/Container";
 import Pending from "@/components/ui/Pending";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
-import { enquiryPaths, mainNav, site } from "@/content/site";
+import { enquiryPaths, mainNav, site, whatsappHref } from "@/content/site";
 import { categoryHref, productCategories, productHref, productsInCategory } from "@/content/products";
 
 function FooterHeading({ children }) {
@@ -43,12 +43,12 @@ function ContactLines() {
         <li className="flex items-start gap-2.5">
           <MessageCircle aria-hidden="true" className="mt-1 size-4 shrink-0 text-terracotta" strokeWidth={1.5} />
           <a
-            href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+            href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-chilli"
           >
-            {whatsapp === phone ? "Chat on WhatsApp" : `WhatsApp ${whatsapp}`}
+            Chat on WhatsApp
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>

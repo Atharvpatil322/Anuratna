@@ -52,13 +52,19 @@ export function Button({ type = "button", variant, size, icon = null, className,
   );
 }
 
-/** Understated editorial text link with an arrow. */
-export function TextLink({ href, className, children, ...props }) {
+/**
+ * Understated editorial text link with an arrow.
+ * `tone="light"` for dark backgrounds (leaf green, ink brown).
+ */
+export function TextLink({ href, tone = "dark", className, children, ...props }) {
   return (
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-medium text-chilli underline decoration-chilli/30 underline-offset-[0.3em] transition-colors hover:decoration-chilli",
+        "group inline-flex items-center gap-2 font-medium underline underline-offset-[0.3em] transition-colors",
+        tone === "light"
+          ? "text-gold-light decoration-gold-light/40 hover:decoration-gold-light"
+          : "text-chilli decoration-chilli/30 hover:decoration-chilli",
         className,
       )}
       {...props}

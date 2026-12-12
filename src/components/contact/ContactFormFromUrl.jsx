@@ -15,7 +15,7 @@ export default function ContactFormFromUrl() {
   const type = params.get("type");
   const product = params.get("product");
 
-  const pathway = enquiryPathways[type] ? type : "b2c";
+  const pathway = enquiryPathways[type] ? type : "b2b";
   const productSlug = getProduct(product)?.slug ?? null;
 
   return <ContactForm key={`${pathway}-${productSlug}`} initialPathway={pathway} initialProduct={productSlug} />;

@@ -3,7 +3,7 @@ import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Pending from "@/components/ui/Pending";
 import { LinkButton } from "@/components/ui/Button";
-import { OrnamentDivider } from "@/components/ui/Ornaments";
+import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
 import MotifList from "@/components/ui/MotifList";
 import Reveal from "@/components/motion/Reveal";
 import PageHeader from "@/components/sections/PageHeader";
@@ -165,27 +165,25 @@ export default function ProductsPage() {
         );
       })}
 
-      <section
-        aria-labelledby="business-title"
-        className={`${productCategories.length % 2 === 0 ? "bg-cream" : "paper"} border-t border-line py-20 sm:py-24`}
-      >
-        <Container size="narrow" className="text-center">
-          <Eyebrow rules="both" className="justify-center">
+      <section aria-labelledby="business-title" className="relative overflow-hidden bg-leaf py-20 text-cream sm:py-24">
+        <LeafSprig className="pointer-events-none absolute -top-8 -right-8 h-72 rotate-[24deg] text-gold-light/15 max-md:hidden" />
+        <Container size="narrow" className="relative text-center">
+          <Eyebrow rules="both" tone="light" className="justify-center">
             For businesses
           </Eyebrow>
-          <h2 id="business-title" className="mt-5 text-4xl sm:text-5xl">
+          <h2 id="business-title" className="mt-5 text-4xl text-cream sm:text-5xl">
             Have a specific sourcing requirement?
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream/85">
             We welcome enquiries from importers, distributors, wholesalers, food manufacturers, retailers and private-label
             businesses, in India and worldwide. Tell us which products you need, including products beyond our current
             portfolio, with quantities, packaging and destination, and we’ll get back to you.
           </p>
           <p className="mt-5">
-            <Pending>Bulk pack sizes and minimum order quantities to be confirmed</Pending>
+            <Pending tone="light">Bulk pack sizes and minimum order quantities to be confirmed</Pending>
           </p>
-          <OrnamentDivider className="my-10" />
-          <LinkButton href={enquiryPaths.b2b.href} size="lg">
+          <OrnamentDivider tone="light" className="my-10" />
+          <LinkButton href={enquiryPaths.b2b.href} variant="light" size="lg">
             Make a business enquiry
           </LinkButton>
         </Container>

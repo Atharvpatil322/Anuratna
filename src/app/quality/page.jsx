@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Pending from "@/components/ui/Pending";
 import { LinkButton } from "@/components/ui/Button";
-import { OrnamentDivider } from "@/components/ui/Ornaments";
+import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
 import Reveal from "@/components/motion/Reveal";
 import PageHeader from "@/components/sections/PageHeader";
 import NumberedPoints from "@/components/sections/NumberedPoints";
@@ -29,10 +29,10 @@ export default function QualityPage() {
 
       {/* ---------- Approach ----------
           First section under the header: rendered immediately (no reveal) for a fast first paint. */}
-      <NumberedPoints id="approach-title" {...quality.approach} revealDisabled />
+      <NumberedPoints id="approach-title" {...quality.approach} theme="ink" revealDisabled />
 
       {/* ---------- Label ---------- */}
-      <section aria-labelledby="label-title" className="paper border-t border-line py-20 sm:py-28">
+      <section aria-labelledby="label-title" className="paper py-20 sm:py-28">
         <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-6">
             {/* All three pouches, each on its own tint, slightly overlapping */}
@@ -104,17 +104,18 @@ export default function QualityPage() {
       )}
 
       {/* ---------- Documents CTA ---------- */}
-      <section aria-labelledby="docs-title" className={`${showCerts ? "paper" : "bg-cream"} border-t border-line py-20 sm:py-24`}>
-        <Container size="narrow" className="text-center">
-          <h2 id="docs-title" className="text-4xl sm:text-5xl">
+      <section aria-labelledby="docs-title" className="relative overflow-hidden bg-leaf py-20 text-cream sm:py-24">
+        <LeafSprig className="pointer-events-none absolute -top-8 -right-8 h-72 rotate-[24deg] text-gold-light/15 max-md:hidden" />
+        <Container size="narrow" className="relative text-center">
+          <h2 id="docs-title" className="text-4xl text-cream sm:text-5xl">
             Need quality documentation?
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-cream/85">
             If you are a business evaluating our products, ask us for specifications or supporting documents and we’ll
             share what you need.
           </p>
-          <OrnamentDivider className="my-10" />
-          <LinkButton href={enquiryPaths.b2b.href} size="lg">
+          <OrnamentDivider tone="light" className="my-10" />
+          <LinkButton href={enquiryPaths.b2b.href} variant="light" size="lg">
             Request documents
           </LinkButton>
         </Container>
