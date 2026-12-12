@@ -125,45 +125,33 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* ---------- Founder ---------- */}
+      {/* ---------- Founder ----------
+          No portrait for now: name, role and stats sit with the heading. If a
+          photo is added later (about.founder.photo) it appears above them. */}
       <section aria-labelledby="founder-title" className="bg-cream py-20 sm:py-28">
-        <Container className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:sticky lg:top-28 lg:col-span-4">
-            <figure className="mx-auto max-w-sm">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-leaf">
-                {founder.photo ? (
-                  <Image
-                    src={founder.photo.src}
-                    alt={founder.photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, 384px"
-                    className="object-cover"
-                  />
-                ) : (
-                  // Monogram until a portrait is supplied (about.founder.photo).
-                  <div aria-hidden="true" className="flex size-full items-center justify-center">
-                    <span className="font-display text-8xl tracking-wide text-gold-light">{founder.initials}</span>
-                  </div>
-                )}
+        <Container className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-5">
+            {founder.photo && (
+              <div className="relative mb-10 aspect-[4/5] max-w-xs overflow-hidden rounded-t-full bg-leaf">
+                <Image
+                  src={founder.photo.src}
+                  alt={founder.photo.alt}
+                  fill
+                  sizes="320px"
+                  className="object-cover"
+                />
                 <div aria-hidden="true" className="absolute inset-3 rounded-t-full border border-gold-light/50" />
               </div>
-              <figcaption className="mt-6 text-center">
-                <span className="block font-display text-3xl text-ink">{founder.name}</span>
-                <span className="mt-1 block text-sm font-medium tracking-eyebrow text-terracotta uppercase">
-                  {founder.role}
-                </span>
-                <span className="mt-1 block text-ink-soft">{founder.company}</span>
-                {!founder.photo && (
-                  <span className="mt-4 block">
-                    <Pending>Founder photo to be supplied</Pending>
-                  </span>
-                )}
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
+            )}
             <SectionHeading id="founder-title" eyebrow={founder.eyebrow} title={founder.title} />
+
+            <p className="mt-8 border-l-2 border-gold pl-5">
+              <span className="block font-display text-3xl text-ink">{founder.name}</span>
+              <span className="mt-1 block text-sm font-medium tracking-eyebrow text-terracotta uppercase">
+                {founder.role}
+              </span>
+              <span className="mt-1 block text-ink-soft">{founder.company}</span>
+            </p>
 
             <ul className="mt-8 grid grid-cols-2 gap-6 border-y border-line py-6">
               {founder.stats.map((stat) => (
@@ -173,8 +161,10 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+          </Reveal>
 
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
+          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
+            <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
               {founder.body.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
@@ -204,18 +194,10 @@ export default function AboutPage() {
                   </p>
                 ))}
               </blockquote>
-              <figcaption className="mt-12 flex items-center justify-center gap-4">
-                <span
-                  aria-hidden="true"
-                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-gold-light/50 font-display text-xl text-gold-light"
-                >
-                  {founder.initials}
-                </span>
-                <span className="text-left">
-                  <span className="block font-display text-2xl text-cream">{founder.name}</span>
-                  <span className="block text-sm tracking-wide text-cream/75">
-                    {founder.role}, {founder.company}
-                  </span>
+              <figcaption className="mt-12 text-center">
+                <span className="block font-display text-2xl text-cream">{founder.name}</span>
+                <span className="block text-sm tracking-wide text-cream/75">
+                  {founder.role}, {founder.company}
                 </span>
               </figcaption>
             </figure>

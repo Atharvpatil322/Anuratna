@@ -82,8 +82,7 @@ export const about = {
     name: "Swapnil Bambale",
     role: "Founder & CEO",
     company: "Anuratna Global Exports and Imports",
-    initials: "SB",
-    // To be supplied by Anuratna: a portrait, e.g.
+    // No portrait for now, and no placeholder is shown. To add one later:
     // { src: "/images/about/swapnil-bambale.webp", alt: "Swapnil Bambale, Founder & CEO of Anuratna" }
     photo: null,
     stats: [

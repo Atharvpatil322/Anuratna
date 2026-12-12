@@ -4,16 +4,15 @@
  * `approach` restates the brand brief's "quality-focused sourcing" in plain
  * terms. REVIEW: Anuratna should confirm each point describes how it works.
  * Everything else is verifiable (what is printed on the packaging).
- * Certifications are data-driven: they appear only once Anuratna supplies
- * them. Until then a placeholder is shown (or the section is hidden when
- * `site.showPlaceholders` is false).
+ * Certifications are not listed on the site: buyers request them through the
+ * "Need certificates or quality documents?" section on the Quality page.
  */
 export const quality = {
   header: {
     eyebrow: "Quality & Certifications",
     title: "Quality, from the source",
     intro:
-      "Quality-focused sourcing is at the centre of how Anuratna works. Here is how we approach it, what you can verify on our packs today, and where our certifications will be published.",
+      "Quality-focused sourcing is at the centre of how Anuratna works. Here is how we approach it, what you can verify on our packs today, and how to request certificates and quality documents.",
   },
 
   approach: {
@@ -34,13 +33,6 @@ export const quality = {
       },
     ],
   },
-
-  /**
-   * Certifications held by Anuratna. Add only certifications that are current
-   * and verifiable. Example entry:
-   * { name: "", issuer: "", number: "", validUntil: "", documentUrl: "" }
-   */
-  certifications: [],
 
   label: {
     eyebrow: "On our spice packs",
