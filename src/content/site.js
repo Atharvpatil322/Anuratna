@@ -7,16 +7,20 @@
  */
 export const site = {
   name: "Anuratna",
-  descriptor: "Premium Indian Spices",
+  // Full trading name, as used in the brand positioning brief and on the logo.
+  // Not the registered legal name: set `legalName` below once confirmed.
+  fullName: "Anuratna Global Exports and Imports",
+  descriptor: "Global Sourcing, Export & Import",
   logoTagline: "Global Exports and Imports",
-  tagline: "Pure. Natural. Authentic.",
-  // Company lines from the business card: the motto sits in the footer and
-  // the homepage story section; the category in the footer.
+  // Company motto from the business card: used in the hero, the mobile menu
+  // and the footer.
   motto: "Rooted in India. Trusted Worldwide.",
+  tagline: "Rooted in India. Trusted Worldwide.",
+  // Current product categories. Keep in step with `productCategories` in
+  // products.js as new categories are added.
   category: "Spices & Agricultural Products",
-  headline: "A Story in Every Spice.",
   description:
-    "Anuratna brings you ginger, garlic and red chilli powders — premium Indian spices for home kitchens, retailers, food businesses and importers worldwide.",
+    "Anuratna Global Exports and Imports is an India-based trading, sourcing, export and import company, beginning with spices and agricultural products for buyers worldwide.",
   locale: "en_IN",
 
   /**
@@ -62,11 +66,12 @@ export const site = {
 
 export const mainNav = [
   { label: "Home", href: "/" },
-  { label: "Our Products", href: "/products" },
-  { label: "About Us", href: "/about" },
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Products", href: "/products" },
   { label: "Quality & Certifications", href: "/quality" },
+  { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Recipes & Spice Journal", href: "/journal" },
+  { label: "Journal", href: "/journal" },
 ];
 
 export const enquiryCta = { label: "Enquire Now", href: "/contact" };
@@ -80,11 +85,11 @@ export const headerNav = mainNav.filter((item) => item.href !== enquiryCta.href)
 
 export const enquiryPaths = {
   b2b: {
-    label: "Wholesale & Distribution",
+    label: "Sourcing, Export & Import",
     href: "/contact?type=b2b",
   },
   b2c: {
-    label: "Home Kitchens & Retail",
+    label: "Product & General Questions",
     href: "/contact?type=b2c",
   },
 };

@@ -14,9 +14,9 @@ import { site } from "@/content/site";
 import { products, productHref } from "@/content/products";
 
 export const metadata = createMetadata({
-  title: "Contact Us — Wholesale, Distribution & Product Enquiries",
+  title: "Contact Us — Sourcing, Export & Import Enquiries",
   description:
-    "Contact Anuratna for wholesale, distribution, partnership or product enquiries about our ginger, garlic and red chilli powders.",
+    "Contact Anuratna for sourcing, export, import, wholesale or partnership enquiries about spices and agricultural products from India.",
   path: "/contact",
 });
 
@@ -58,8 +58,8 @@ export default function ContactPage() {
       <PageHeader
         breadcrumbs={[{ name: "Contact Us", href: "/contact" }]}
         eyebrow="Contact Us"
-        title="Let’s talk spices"
-        intro="Whether you’re sourcing for a business or cooking at home, we’d love to hear from you. Choose the type of enquiry below and tell us what you need."
+        title="Let’s talk trade"
+        intro="Whether you’re sourcing from India, importing into India or have a question about our products, we’d love to hear from you. Choose the type of enquiry below and tell us what you need."
       />
 
       <section aria-label="Enquiry form" className="bg-cream py-16 sm:py-24">
@@ -73,17 +73,19 @@ export default function ContactPage() {
           <aside className="space-y-12 lg:col-span-5 xl:col-span-4">
             <div className="border-t-2 border-chilli pt-6">
               <Eyebrow rules="none">For businesses</Eyebrow>
-              <h2 className="mt-3 text-3xl">Wholesale, export & partnerships</h2>
+              <h2 className="mt-3 text-3xl">Sourcing, export & import</h2>
               <p className="mt-3 text-ink-soft">
-                Importers, distributors, retailers, restaurants and food manufacturers, in India and worldwide — choose{" "}
-                <em>Business enquiry</em> and share your products, quantities, packaging needs and destination.
+                Importers, distributors, wholesalers, retailers and food manufacturers, in India and worldwide: choose{" "}
+                <em>Business enquiry</em> and share the products, specifications, quantities, packaging and destination
+                you need.
               </p>
             </div>
             <div className="border-t-2 border-olive pt-6">
-              <Eyebrow rules="none">For home kitchens</Eyebrow>
-              <h2 className="mt-3 text-3xl">Product questions & retail</h2>
+              <Eyebrow rules="none">Everyone else</Eyebrow>
+              <h2 className="mt-3 text-3xl">Product & general questions</h2>
               <p className="mt-3 text-ink-soft">
-                Curious about a spice or where to find it? Choose <em>Personal enquiry</em> and ask us anything.
+                Curious about one of our products or where to find our retail packs? Choose <em>Personal enquiry</em> and
+                ask us anything.
               </p>
             </div>
             <div className="border-t border-line pt-6">
@@ -99,7 +101,7 @@ export default function ContactPage() {
               </div>
             )}
             <div className="border-t border-line pt-6">
-              <h2 className="text-2xl">Our spices</h2>
+              <h2 className="text-2xl">Our products</h2>
               <MotifList
                 className="mt-4"
                 items={products.map((p) => (

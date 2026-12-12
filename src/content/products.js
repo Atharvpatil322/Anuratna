@@ -11,7 +11,39 @@
  * - Every specification Anuratna has not supplied is `null`. Pages render a
  *   "to be confirmed" placeholder (or hide the row — see
  *   `site.showPlaceholders`). Fill these in as soon as they are confirmed.
+ *
+ * CATEGORIES
+ * Anuratna is a multi-category trading company. Every product belongs to one
+ * of `productCategories`. To add a category, add an entry there; to add a
+ * product, add it to `products` with its `category` slug. The products page,
+ * homepage, footer, contact form and sitemap pick both up automatically. A
+ * category with no products yet is shown with an enquiry prompt.
  */
+
+/**
+ * Product categories, in display order.
+ * `tagline` is optional. `range` describes what the category covers, or is
+ * `null` while Anuratna has not confirmed it.
+ */
+export const productCategories = [
+  {
+    slug: "spices",
+    name: "Spices",
+    tagline: "Pure. Natural. Authentic.",
+    summary:
+      "Indian spices, starting with single-ingredient ginger, garlic and red chilli powders. Available in retail packs, with bulk and export supply on enquiry.",
+    range: "Ginger, garlic and red chilli powders",
+  },
+  {
+    slug: "agricultural-products",
+    name: "Agricultural Products",
+    tagline: null,
+    summary:
+      "Agricultural produce sourced from India through our grassroots network, to your specification. Tell us what you need and we’ll tell you what we can supply.",
+    // To be supplied by Anuratna: the products in this category.
+    range: null,
+  },
+];
 
 /** Printed on every supplied pack (confirmed OK to show). */
 export const packFacts = {
@@ -38,6 +70,7 @@ function baseSpecifications(ingredient) {
 export const products = [
   {
     slug: "ginger-powder",
+    category: "spices",
     name: "Ginger Powder",
     hindiName: "Sonth",
     ingredient: "Ginger",
@@ -45,7 +78,7 @@ export const products = [
     summary:
       "Dried ginger, ground to a powder — a warming note for masala chai, curries, marinades, chutneys and baking.",
     metaDescription:
-      "Anuratna Ginger Powder (Sonth) — dried ginger, ground for chai, curries, chutneys, marinades and baking. Product of India. Enquire for retail or wholesale.",
+      "Anuratna Ginger Powder (Sonth) — dried ginger, ground for chai, curries, chutneys, marinades and baking. Product of India. Enquire for bulk, export or retail supply.",
     description: [
       "Ginger powder — known in Hindi as sonth — is dried ginger root ground into a powder. Its flavour is warm and zesty with a gentle, lingering pungency, a little more mellow and earthy than fresh ginger.",
       "In Indian kitchens it is a familiar part of masala chai, spice blends, sweet-sour chutneys and festive sweets, and it is just as at home in baking, marinades and soups.",
@@ -79,6 +112,7 @@ export const products = [
   },
   {
     slug: "garlic-powder",
+    category: "spices",
     name: "Garlic Powder",
     hindiName: "Lahsun",
     ingredient: "Garlic",
@@ -86,7 +120,7 @@ export const products = [
     summary:
       "The savoury depth of garlic in an easy-to-measure powder — for tadkas, rubs, dips, soups and seasoning blends.",
     metaDescription:
-      "Anuratna Garlic Powder (Lahsun) — savoury garlic flavour for tadkas, rubs, dips, soups and seasonings. Product of India. Enquire for retail or wholesale.",
+      "Anuratna Garlic Powder (Lahsun) — savoury garlic flavour for tadkas, rubs, dips, soups and seasonings. Product of India. Enquire for bulk, export or retail supply.",
     description: [
       "Garlic powder — lahsun powder in Hindi — is dried garlic ground into a powder. It brings a savoury, mellow garlic flavour without any peeling or chopping, and blends evenly into both wet and dry dishes.",
       "It is especially handy wherever fresh garlic is hard to spread evenly: dry rubs, seasoning mixes, batters, dressings and snack coatings.",
@@ -120,6 +154,7 @@ export const products = [
   },
   {
     slug: "red-chilli-powder",
+    category: "spices",
     name: "Red Chilli Powder",
     hindiName: "Lal Mirch",
     ingredient: "Red Chilli",
@@ -127,7 +162,7 @@ export const products = [
     summary:
       "Ground dried red chillies for colour and heat — the backbone of curries, gravies, pickles, marinades and street-food favourites.",
     metaDescription:
-      "Anuratna Red Chilli Powder (Lal Mirch) — colour and heat for curries, pickles, marinades and snacks. Product of India. Enquire for retail or wholesale.",
+      "Anuratna Red Chilli Powder (Lal Mirch) — colour and heat for curries, pickles, marinades and snacks. Product of India. Enquire for bulk, export or retail supply.",
     description: [
       "Red chilli powder — lal mirch — is made by grinding dried red chillies. Across India it is relied on for two things at once: heat, and the warm red colour that makes curries and gravies so inviting.",
       "The balance of heat and colour depends on the variety of chilli used, which is why cooks often choose their chilli powder as carefully as any other ingredient.",
@@ -168,6 +203,19 @@ export const products = [
 
 export function getProduct(slug) {
   return products.find((p) => p.slug === slug) ?? null;
+}
+
+export function getCategory(slug) {
+  return productCategories.find((c) => c.slug === slug) ?? null;
+}
+
+export function productsInCategory(slug) {
+  return products.filter((p) => p.category === slug);
+}
+
+/** Each category's section on the products page. */
+export function categoryHref(slug) {
+  return `/products#${slug}`;
 }
 
 export function productHref(slug) {

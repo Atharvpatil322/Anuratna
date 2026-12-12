@@ -8,7 +8,7 @@ import { articles, articleHref } from "@/content/journal";
  * real date exists (an article's publishedAt); Google ignores inaccurate dates.
  */
 export default function sitemap() {
-  const pages = ["/", "/products", "/about", "/quality", "/contact", "/journal"].map((path) => ({
+  const pages = ["/", "/what-we-do", "/products", "/about", "/quality", "/contact", "/journal"].map((path) => ({
     url: absoluteUrl(path),
   }));
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BadgeCheck, Leaf, Play } from "lucide-react";
+import { BadgeCheck, Globe, Leaf, Play, Sprout } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import LotusIcon from "@/components/ui/LotusIcon";
@@ -9,7 +9,7 @@ import { StoryVideoButton } from "@/components/media/StoryVideo";
 import { getStoryVideo } from "@/lib/story-video";
 import { hero, story } from "@/content/home";
 
-const icons = { leaf: Leaf, badge: BadgeCheck, lotus: LotusIcon };
+const icons = { leaf: Leaf, badge: BadgeCheck, lotus: LotusIcon, sprout: Sprout, globe: Globe };
 
 function Highlights({ className }) {
   return (

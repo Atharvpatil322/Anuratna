@@ -7,6 +7,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { OrnamentDivider } from "@/components/ui/Ornaments";
 import Reveal from "@/components/motion/Reveal";
 import PageHeader from "@/components/sections/PageHeader";
+import NumberedPoints from "@/components/sections/NumberedPoints";
 import { createMetadata } from "@/lib/seo";
 import { quality } from "@/content/quality";
 import { products } from "@/content/products";
@@ -15,7 +16,7 @@ import { enquiryPaths, site } from "@/content/site";
 export const metadata = createMetadata({
   title: "Quality & Certifications",
   description:
-    "Anuratna’s approach to quality: single-ingredient spice powders, a product of India, with ingredient, origin and net weight clearly labelled on every pack.",
+    "Anuratna’s approach to quality-focused sourcing: relationships at the source, specifications agreed up front, and clear, verifiable product information.",
   path: "/quality",
 });
 
@@ -26,11 +27,14 @@ export default function QualityPage() {
     <>
       <PageHeader breadcrumbs={[{ name: "Quality & Certifications", href: "/quality" }]} {...quality.header} />
 
+      {/* ---------- Approach ----------
+          First section under the header: rendered immediately (no reveal) for a fast first paint. */}
+      <NumberedPoints id="approach-title" {...quality.approach} revealDisabled />
+
       {/* ---------- Label ---------- */}
-      <section aria-labelledby="label-title" className="bg-cream py-20 sm:py-28">
+      <section aria-labelledby="label-title" className="paper border-t border-line py-20 sm:py-28">
         <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* First section under the header: render immediately (no reveal) for a fast first paint. */}
-          <Reveal disabled className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             {/* All three pouches, each on its own tint, slightly overlapping */}
             <div className="relative flex items-end justify-center rounded-sm bg-sand/70 px-4 pt-12 pb-8 sm:px-8">
               {products.map((product, i) => (
@@ -41,7 +45,6 @@ export default function QualityPage() {
                   width={product.image.width}
                   height={product.image.height}
                   sizes="(min-width: 1024px) 16vw, 30vw"
-                  preload
                   className={`w-[34%] max-w-52 drop-shadow-[0_18px_16px_rgb(58_35_24/0.22)] ${
                     i === 1 ? "relative z-10 -mx-[3%] -translate-y-[6%]" : ""
                   }`}
@@ -49,7 +52,7 @@ export default function QualityPage() {
               ))}
             </div>
           </Reveal>
-          <Reveal disabled className="lg:col-span-5 lg:col-start-8">
+          <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
             <SectionHeading id="label-title" eyebrow={quality.label.eyebrow} title={quality.label.title} />
             <dl className="mt-8 divide-y divide-line border-y border-line">
               {quality.label.items.map((item) => (
@@ -65,7 +68,7 @@ export default function QualityPage() {
 
       {/* ---------- Certifications ---------- */}
       {showCerts && (
-        <section aria-labelledby="certs-title" className="paper border-t border-line py-20 sm:py-28">
+        <section aria-labelledby="certs-title" className="bg-cream border-t border-line py-20 sm:py-28">
           <Container>
             <SectionHeading id="certs-title" eyebrow="Certifications" title="Certifications & compliance" />
             {quality.certifications.length > 0 ? (
@@ -101,13 +104,13 @@ export default function QualityPage() {
       )}
 
       {/* ---------- Documents CTA ---------- */}
-      <section aria-labelledby="docs-title" className="bg-cream border-t border-line py-20 sm:py-24">
+      <section aria-labelledby="docs-title" className={`${showCerts ? "paper" : "bg-cream"} border-t border-line py-20 sm:py-24`}>
         <Container size="narrow" className="text-center">
           <h2 id="docs-title" className="text-4xl sm:text-5xl">
             Need quality documentation?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
-            If you are a business evaluating our spices, ask us for specifications or supporting documents and we’ll
+            If you are a business evaluating our products, ask us for specifications or supporting documents and we’ll
             share what you need.
           </p>
           <OrnamentDivider className="my-10" />

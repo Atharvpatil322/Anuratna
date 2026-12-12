@@ -6,7 +6,7 @@ import Pending from "@/components/ui/Pending";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
 import { enquiryPaths, mainNav, site } from "@/content/site";
-import { products } from "@/content/products";
+import { categoryHref, productCategories, productHref, productsInCategory } from "@/content/products";
 
 function FooterHeading({ children }) {
   return <h2 className="font-sans text-xs font-medium uppercase tracking-eyebrow text-ink-soft">{children}</h2>;
@@ -86,6 +86,9 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-6 max-w-xs font-display text-xl italic text-ink-soft">{site.motto}</p>
+            <p className="mt-3 max-w-xs text-sm text-ink-soft">
+              Sourcing, export &amp; import from India, beginning with {site.category.toLowerCase()}.
+            </p>
             <SocialLinks className="mt-6" />
           </div>
 
@@ -103,13 +106,25 @@ export default function Footer() {
           </nav>
 
           <div className="lg:col-span-3">
-            <FooterHeading>Our Spices</FooterHeading>
+            <FooterHeading>Products</FooterHeading>
             <ul className="mt-5 space-y-2.5 text-[0.95rem]">
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <FooterLink href={`/products/${p.slug}`}>{p.name}</FooterLink>
-                </li>
-              ))}
+              {productCategories.map((c) => {
+                const items = productsInCategory(c.slug);
+                return (
+                  <li key={c.slug}>
+                    <FooterLink href={categoryHref(c.slug)}>{c.name}</FooterLink>
+                    {items.length > 0 && (
+                      <ul className="mt-2.5 space-y-2 border-l border-line pl-4 text-[0.9rem]">
+                        {items.map((p) => (
+                          <li key={p.slug}>
+                            <FooterLink href={productHref(p.slug)}>{p.name}</FooterLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -133,7 +148,7 @@ export default function Footer() {
           <p>
             © {year} {site.legalName ?? site.name}. All rights reserved.
           </p>
-          <p>{site.category}</p>
+          <p>{site.fullName}</p>
         </div>
       </Container>
     </footer>

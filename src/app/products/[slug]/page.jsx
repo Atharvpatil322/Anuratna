@@ -15,7 +15,7 @@ import ProductArch from "@/components/products/ProductArch";
 import PackFacts from "@/components/products/PackFacts";
 import SpecTable from "@/components/products/SpecTable";
 import { createMetadata } from "@/lib/seo";
-import { getProduct, productEnquiryHref, productHref, products } from "@/content/products";
+import { getCategory, getProduct, productEnquiryHref, productHref, products } from "@/content/products";
 import { articles, journalCategories } from "@/content/journal";
 
 export const dynamicParams = false;
@@ -60,7 +60,8 @@ export default async function ProductPage({ params }) {
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const others = products.filter((p) => p.slug !== product.slug);
+  const category = getCategory(product.category);
+  const others = products.filter((p) => p.slug !== product.slug && p.category === product.category);
   const related = articles.filter((a) => a.spices.includes(product.slug));
   const spice = product.name.toLowerCase();
 
@@ -98,11 +99,11 @@ export default async function ProductPage({ params }) {
               <PackFacts product={product} className="mt-8" />
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                <LinkButton href={productEnquiryHref(product.slug, "b2c")} size="lg">
-                  Enquire about this product
+                <LinkButton href={productEnquiryHref(product.slug, "b2b")} size="lg">
+                  Bulk & export enquiry
                 </LinkButton>
-                <LinkButton href={productEnquiryHref(product.slug, "b2b")} variant="secondary" size="lg">
-                  Wholesale enquiry
+                <LinkButton href={productEnquiryHref(product.slug, "b2c")} variant="secondary" size="lg">
+                  Ask about this product
                 </LinkButton>
               </div>
             </div>
@@ -163,7 +164,8 @@ export default async function ProductPage({ params }) {
         </Container>
       </section>
 
-      {/* ---------- Keep exploring: related journal articles + the other spices ---------- */}
+      {/* ---------- Keep exploring: related journal articles + other products in the category ---------- */}
+      {(related.length > 0 || others.length > 0) && (
       <section aria-labelledby="explore-title" className="bg-cream py-16 sm:py-20">
         <Container>
           <SectionHeading id="explore-title" eyebrow="Keep exploring" title={`More on ${spice}`} />
@@ -190,36 +192,39 @@ export default async function ProductPage({ params }) {
               </div>
             )}
 
-            <div>
-              <ColumnHeading>Our other spices</ColumnHeading>
-              <ul className="divide-y divide-line border-b border-line">
-                {others.map((p) => (
-                  <li key={p.slug}>
-                    <ExploreLink href={productHref(p.slug)}>
-                      <span aria-hidden="true" className={cn("relative h-20 w-16 shrink-0 overflow-hidden rounded-t-full", p.tint)}>
-                        <Image
-                          src={p.image.src}
-                          alt=""
-                          width={p.image.width}
-                          height={p.image.height}
-                          sizes="48px"
-                          className="absolute bottom-[6%] left-1/2 h-[78%] w-auto max-w-none -translate-x-1/2"
-                        />
-                      </span>
-                      <span>
-                        <span className="block font-display text-lg text-ochre-deep italic">{p.hindiName}</span>
-                        <span className="block font-display text-2xl text-ink transition-colors group-hover:text-chilli">
-                          {p.name}
+            {others.length > 0 && (
+              <div>
+                <ColumnHeading>More {category ? category.name.toLowerCase() : "products"}</ColumnHeading>
+                <ul className="divide-y divide-line border-b border-line">
+                  {others.map((p) => (
+                    <li key={p.slug}>
+                      <ExploreLink href={productHref(p.slug)}>
+                        <span aria-hidden="true" className={cn("relative h-20 w-16 shrink-0 overflow-hidden rounded-t-full", p.tint)}>
+                          <Image
+                            src={p.image.src}
+                            alt=""
+                            width={p.image.width}
+                            height={p.image.height}
+                            sizes="48px"
+                            className="absolute bottom-[6%] left-1/2 h-[78%] w-auto max-w-none -translate-x-1/2"
+                          />
                         </span>
-                      </span>
-                    </ExploreLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                        <span>
+                          <span className="block font-display text-lg text-ochre-deep italic">{p.hindiName}</span>
+                          <span className="block font-display text-2xl text-ink transition-colors group-hover:text-chilli">
+                            {p.name}
+                          </span>
+                        </span>
+                      </ExploreLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Container>
       </section>
+      )}
 
       <EnquiryBand
         eyebrow="Enquire"
@@ -227,12 +232,12 @@ export default async function ProductPage({ params }) {
         paths={[
           {
             audience: "For businesses",
-            title: "Wholesale & distribution",
-            body: `Tell us about your ${spice} requirements — quantities, packaging and delivery location.`,
+            title: "Bulk, export & wholesale",
+            body: `Tell us about your ${spice} requirements: specification, quantities, packaging and destination.`,
             cta: { label: "Make a business enquiry", href: productEnquiryHref(product.slug, "b2b") },
           },
           {
-            audience: "For home kitchens",
+            audience: "Everyone else",
             title: "Product questions",
             body: `Have a question about our ${spice}? We’re happy to help.`,
             cta: { label: "Send us a message", href: productEnquiryHref(product.slug, "b2c") },

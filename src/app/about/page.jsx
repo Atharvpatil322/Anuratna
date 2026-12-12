@@ -14,9 +14,9 @@ import { enquiry } from "@/content/home";
 import { site } from "@/content/site";
 
 export const metadata = createMetadata({
-  title: "About Us — Our Story & Philosophy",
+  title: "About Us — An Indian Trade Partner for the World",
   description:
-    "Discover the story behind Anuratna: a spice brand built around ginger, garlic and red chilli, guided by a simple philosophy — Pure. Natural. Authentic.",
+    "Anuratna Global Exports and Imports is an India-based trading, sourcing, export and import company, beginning with spices and agricultural products.",
   path: "/about",
 });
 
@@ -24,7 +24,8 @@ const pendingFacts = [
   ["Founded", about.story.foundingYear],
   ["Founders", about.story.founders],
   ["Based in", about.story.location],
-  ["Sourcing", about.story.sourcing],
+  ["Product categories", about.story.categories],
+  ["Sourcing regions", about.story.sourcing],
 ];
 
 export default function AboutPage() {
@@ -75,13 +76,13 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* ---------- Philosophy ---------- */}
-      <section aria-labelledby="philosophy-title" className="paper relative overflow-hidden py-20 sm:py-28">
+      {/* ---------- Values ---------- */}
+      <section aria-labelledby="values-title" className="paper relative overflow-hidden py-20 sm:py-28">
         <LeafSprig className="pointer-events-none absolute -top-6 -left-6 h-72 -rotate-[18deg] text-olive/15 max-md:hidden" />
         <Container>
-          <SectionHeading id="philosophy-title" align="center" eyebrow={about.philosophy.eyebrow} title={about.philosophy.title} />
+          <SectionHeading id="values-title" align="center" eyebrow={about.values.eyebrow} title={about.values.title} />
           <ul className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
-            {about.philosophy.pillars.map((pillar, i) => (
+            {about.values.pillars.map((pillar, i) => (
               <li key={pillar.title} className="text-center md:px-10">
                 <Reveal delay={i * 0.08}>
                   <Motif className="mx-auto size-6 text-gold" />
@@ -110,15 +111,20 @@ export default function AboutPage() {
       <section aria-labelledby="explore-title" className="bg-cream py-20 sm:py-24">
         <Container size="narrow" className="text-center">
           <h2 id="explore-title" className="text-4xl sm:text-5xl">
-            Meet our spices
+            See how we can work together
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
-            Ginger powder, garlic powder and red chilli powder — three essentials, each with a story of its own.
+            Explore our services and our product categories: spices and agricultural products, with more to come.
           </p>
           <OrnamentDivider className="my-10" />
-          <LinkButton href="/products" size="lg">
-            Explore Our Products
-          </LinkButton>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+            <LinkButton href="/what-we-do" size="lg">
+              What We Do
+            </LinkButton>
+            <LinkButton href="/products" variant="secondary" size="lg">
+              Explore Our Products
+            </LinkButton>
+          </div>
         </Container>
       </section>
 

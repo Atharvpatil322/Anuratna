@@ -1,18 +1,20 @@
 import Hero from "@/components/home/Hero";
 import BrandIntro from "@/components/home/BrandIntro";
+import TradeServices from "@/components/home/TradeServices";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import BrandStory from "@/components/home/BrandStory";
-import QualityHighlights from "@/components/home/QualityHighlights";
-import ProductJourney from "@/components/home/ProductJourney";
 import JournalPreview from "@/components/home/JournalPreview";
+import NumberedPoints from "@/components/sections/NumberedPoints";
+import ProcessSteps from "@/components/sections/ProcessSteps";
 import EnquiryBand from "@/components/sections/EnquiryBand";
-import { enquiry } from "@/content/home";
+import { enquiry, journey, strengthsIntro } from "@/content/home";
+import { strengths, tradeProcess } from "@/content/services";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  absoluteTitle: "Anuratna — Premium Indian Ginger, Garlic & Chilli Powders",
+  absoluteTitle: "Anuratna Global Exports and Imports — Sourcing, Export & Import from India",
   description:
-    "Anuratna offers ginger, garlic and red chilli powders — premium Indian spices for home kitchens, food businesses and importers worldwide. Enquire today.",
+    "India-based trading, sourcing, export and import company. Spices and agricultural products, sourced through grassroots connections for buyers worldwide.",
   path: "/",
 });
 
@@ -21,10 +23,11 @@ export default function HomePage() {
     <>
       <Hero />
       <BrandIntro />
+      <TradeServices />
       <FeaturedProducts />
+      <NumberedPoints id="strengths-title" {...strengthsIntro} points={strengths} className="paper" />
+      <ProcessSteps id="journey-title" {...journey} steps={tradeProcess} className="bg-cream" />
       <BrandStory />
-      <QualityHighlights />
-      <ProductJourney />
       <JournalPreview />
       <EnquiryBand {...enquiry} />
     </>

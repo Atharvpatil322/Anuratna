@@ -41,6 +41,10 @@ const inputClass = (invalid) =>
     invalid ? "border-chilli" : "border-line",
   );
 
+/** A product checkbox styled as a pill. */
+const productPillClass =
+  "flex cursor-pointer items-center gap-2.5 rounded-full border border-line bg-cream px-4 py-2.5 text-sm transition-colors hover:border-ink-soft/60 has-[:checked]:border-chilli has-[:checked]:text-chilli has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-chilli";
+
 function Field({ id, label, required, error, hint, children }) {
   return (
     <div>
@@ -333,7 +337,7 @@ export default function ContactForm({ initialPathway = "b2c", initialProduct = n
           {products.map((p) => (
             <label
               key={p.slug}
-              className="flex cursor-pointer items-center gap-2.5 rounded-full border border-line bg-cream px-4 py-2.5 text-sm transition-colors hover:border-ink-soft/60 has-[:checked]:border-chilli has-[:checked]:text-chilli has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-chilli"
+              className={productPillClass}
             >
               <input
                 type="checkbox"
@@ -345,6 +349,16 @@ export default function ContactForm({ initialPathway = "b2c", initialProduct = n
               {p.name}
             </label>
           ))}
+          {/* For categories whose range isn't listed yet (e.g. agricultural products) */}
+          <label className={productPillClass}>
+            <input
+              type="checkbox"
+              name="products"
+              value="Other products (see message)"
+              className="size-4 accent-chilli focus-visible:outline-none"
+            />
+            Other products
+          </label>
         </div>
       </fieldset>
 
@@ -356,7 +370,7 @@ export default function ContactForm({ initialPathway = "b2c", initialProduct = n
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={describedBy("message")}
-          placeholder={isB2B ? "Tell us about your requirements — products, quantities, packaging and delivery location." : "How can we help?"}
+          placeholder={isB2B ? "Tell us about your requirements: products, specification, quantities, packaging and destination." : "How can we help?"}
           className={inputClass(errors.message)}
         />
       </Field>

@@ -1,6 +1,6 @@
 # Anuratna — brand website
 
-Marketing website for Anuratna, an Indian spice brand (ginger, garlic and red chilli powders).
+Website for Anuratna Global Exports and Imports, an India-based international trading, sourcing, export and import company. Its first product categories are spices (currently ginger, garlic and red chilli powders) and agricultural products. The site is built to take on more categories without a redesign.
 
 Built with Next.js (App Router, JavaScript), Tailwind CSS, Motion and Lucide icons. All pages are statically generated. There is no database or backend: enquiries go to Static Forms, and the storytelling video is hosted on Cloudinary.
 
@@ -84,11 +84,14 @@ Business content lives in `src/content/`, separate from layout code:
 | --- | --- |
 | `site.js` | Brand name, navigation, contact details, social links, `showPlaceholders` |
 | `home.js` | Homepage copy |
-| `products.js` | Products, uses and specifications |
+| `services.js` | Services, how we work, who we work with, why Anuratna (shared by several pages) |
+| `products.js` | Product categories, products, uses and specifications |
 | `about.js` | About Us copy, founding details |
 | `quality.js` | Quality page copy, label details, certifications |
 | `journal.js` | Journal articles and recipes |
 | `contact.js` | Enquiry types and business types |
+
+**Adding a product category or product:** add an entry to `productCategories` or `products` in `products.js` (each product names its `category`). The products page, homepage, footer, contact form and sitemap update automatically. A category with no products yet appears with an enquiry prompt.
 
 **Missing information is never invented.** Any value Anuratna has not confirmed is `null`, and the page shows a "to be confirmed" marker in its place. To find every gap, search the code for `null` in `src/content/` or for `<Pending`.
 

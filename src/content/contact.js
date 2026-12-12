@@ -3,12 +3,14 @@ export const enquiryPathways = {
   b2b: {
     value: "b2b",
     label: "Business enquiry",
-    description: "Wholesale, export & import, distribution, partnerships and food-service supply.",
+    description: "Sourcing, export, import, wholesale, distribution and partnerships.",
     types: [
+      { value: "sourcing", label: "Sourcing / procurement" },
+      { value: "export", label: "Export (buying from India)" },
+      { value: "import", label: "Import into India" },
       { value: "wholesale", label: "Wholesale / bulk supply" },
-      { value: "export", label: "Export / import" },
       { value: "distribution", label: "Distribution" },
-      { value: "partnership", label: "Partnership" },
+      { value: "partnership", label: "Partnership / supplier" },
       { value: "product", label: "Product information" },
       { value: "general", label: "General enquiry" },
     ],
@@ -16,7 +18,7 @@ export const enquiryPathways = {
   b2c: {
     value: "b2c",
     label: "Personal enquiry",
-    description: "Questions about our spices, where to buy, or anything else.",
+    description: "Questions about our products, our retail packs, or anything else.",
     types: [
       { value: "product", label: "Product question" },
       { value: "retail", label: "Where to buy" },
@@ -26,10 +28,11 @@ export const enquiryPathways = {
 };
 
 export const businessTypes = [
+  "Importer / distributor",
+  "Wholesaler / trader",
+  "Food manufacturer / processor",
+  "Retailer / supermarket",
   "Restaurant / catering",
-  "Retailer / grocery store",
-  "Distributor / wholesaler",
-  "Food manufacturer",
-  "Exporter / importer",
+  "Grower / supplier",
   "Other",
 ];

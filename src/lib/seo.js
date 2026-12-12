@@ -4,7 +4,7 @@ export const defaultOgImage = {
   url: "/images/og/anuratna-og.jpg",
   width: 1200,
   height: 630,
-  alt: "Ginger, garlic and dried red chillies — Anuratna premium Indian spices",
+  alt: "Ginger, garlic and dried red chillies — Anuratna Global Exports and Imports, sourcing from India",
 };
 
 /**
