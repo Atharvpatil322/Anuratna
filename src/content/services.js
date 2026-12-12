@@ -45,6 +45,38 @@ export const services = [
   },
 ];
 
+/**
+ * Local farmer connections: Anuratna's core differentiator (brand brief,
+ * section 4). Wording is Anuratna's own copy. The two middle paragraphs are
+ * set as a lead-in plus a list so they scan easily; the words are unchanged.
+ * Shown prominently on the homepage and the What We Do page.
+ */
+export const farmerConnections = {
+  eyebrow: "Our Core Strength",
+  title: ["Strong Local Connections.", "Global Reach."],
+  lead: "At Anuratna, we believe that a reliable supply chain begins at the source.",
+  understand: {
+    intro: "Our local connections with farmers, producers and regional suppliers help us understand:",
+    items: [
+      { icon: "origin", label: "Product origins" },
+      { icon: "cultivation", label: "Cultivation practices" },
+      { icon: "season", label: "Seasonal availability" },
+      { icon: "opportunity", label: "Sourcing opportunities" },
+    ],
+  },
+  aims: {
+    intro: "By developing relationships closer to the source, we aim to:",
+    items: [
+      { icon: "transparency", label: "Improve transparency" },
+      { icon: "quality", label: "Maintain consistent quality" },
+      { icon: "pricing", label: "Offer competitive pricing" },
+      { icon: "community", label: "Create greater opportunities for local farming communities" },
+    ],
+  },
+  closing:
+    "These grassroots relationships, combined with our professional sourcing and supply chain expertise, form the foundation of Anuratna’s approach to international trade.",
+};
+
 /** Why buyers partner with Anuratna: the brief's positioning, point by point. */
 export const strengths = [
   {

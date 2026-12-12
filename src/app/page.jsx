@@ -4,6 +4,7 @@ import TradeServices from "@/components/home/TradeServices";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import BrandStory from "@/components/home/BrandStory";
 import JournalPreview from "@/components/home/JournalPreview";
+import FarmerConnections from "@/components/sections/FarmerConnections";
 import NumberedPoints from "@/components/sections/NumberedPoints";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import EnquiryBand from "@/components/sections/EnquiryBand";
@@ -23,6 +24,7 @@ export default function HomePage() {
     <>
       <Hero />
       <BrandIntro />
+      <FarmerConnections />
       <TradeServices />
       <FeaturedProducts />
       <NumberedPoints id="strengths-title" {...strengthsIntro} points={strengths} className="paper" />

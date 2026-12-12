@@ -5,6 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import PageHeader from "@/components/sections/PageHeader";
 import ServiceGrid from "@/components/sections/ServiceGrid";
 import ProcessSteps from "@/components/sections/ProcessSteps";
+import FarmerConnections from "@/components/sections/FarmerConnections";
 import NumberedPoints from "@/components/sections/NumberedPoints";
 import EnquiryBand from "@/components/sections/EnquiryBand";
 import CategoryList from "@/components/products/CategoryList";
@@ -36,6 +37,8 @@ export default function WhatWeDoPage() {
           <ServiceGrid services={services} className="mt-14 lg:grid-cols-2 lg:gap-x-16" />
         </Container>
       </section>
+
+      <FarmerConnections cta={null} />
 
       <ProcessSteps id="process-title" eyebrow="How We Work" title="From source to shipment" steps={tradeProcess} />
 
