@@ -54,13 +54,14 @@ export const featured = {
     "We are starting with spices and agricultural products, and we are built to add more categories. Our spice range begins with three single-ingredient powders.",
 };
 
-// REVIEW: brand-voice storytelling. Replace or extend with Anuratna's own story.
+// A shortened version of Anuratna's own "Our Story" copy; the full text is in
+// about.js. Keep the two in step.
 export const story = {
   eyebrow: "Our Story",
-  title: "From India’s farms to the world’s markets",
+  title: "From Local Roots to Global Opportunities",
   body: [
-    "Much of what India grows starts on small farms and with local processors. Reaching that supply reliably takes relationships on the ground, not just a catalogue.",
-    "Anuratna was built to bridge that gap: grassroots connections in India, managed with professional supply chain discipline, so businesses anywhere can source from India with confidence.",
+    "Anuratna Global Exports and Imports was founded with a vision to bridge the gap between local producers and international markets.",
+    "We combine strong local sourcing relationships with international supply chain expertise: introducing carefully sourced Indian products to buyers across the world, and bringing quality products and new business opportunities from international markets to India.",
   ],
   quote: "Grassroots in India. Global in reach.",
   cta: { label: "Discover Our Story", href: "/about" },
