@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 
 /*
  * Click-to-play storytelling video.
@@ -12,9 +11,8 @@ import { Button } from "@/components/ui/Button";
  * then opens in a native modal <dialog> (focus trap, Escape to close) and
  * stops when closed. Nothing autoplays on page load.
  *
- * Two triggers share the same player:
- *   <StoryVideoPoster> — a framed image with a play button (homepage story section)
- *   <StoryVideoButton> — a regular button (homepage hero)
+ * The trigger is <StoryVideoPoster>: a framed image with a play button
+ * (homepage story section). usePlayer() can back other triggers if needed.
  * `video` is the object returned by getStoryVideo(): { src, poster, captions }.
  */
 
@@ -116,20 +114,6 @@ export function StoryVideoPoster({ video, title, image, sizes }) {
         </span>
         <span className="sr-only">Play video: {title}</span>
       </button>
-      {dialog}
-    </>
-  );
-}
-
-/** A regular button that opens the story video. */
-export function StoryVideoButton({ video, title, variant, size, className, children }) {
-  const { openPlayer, dialog } = usePlayer({ video, title });
-
-  return (
-    <>
-      <Button onClick={openPlayer} aria-haspopup="dialog" variant={variant} size={size} icon={Play} className={className}>
-        {children}
-      </Button>
       {dialog}
     </>
   );

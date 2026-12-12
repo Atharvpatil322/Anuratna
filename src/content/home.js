@@ -17,7 +17,6 @@ export const hero = {
   intro:
     "Anuratna is an India-based trading company. We source, export and import with care, beginning with spices and agricultural products.",
   primaryCta: { label: "What We Do", href: "/what-we-do" },
-  secondaryCta: { label: "Discover Our Story", href: "/about" },
   image: {
     src: "/images/hero/ginger-garlic-chilli.webp",
     width: 1376,

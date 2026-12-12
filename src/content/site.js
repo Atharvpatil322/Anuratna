@@ -60,10 +60,15 @@ export const site = {
     {
       network: "linkedin",
       label: "LinkedIn",
-      handle: "linkedin.com/company/anuratna",
+      handle: "Anuratna Global Exports and Imports",
       href: "https://www.linkedin.com/company/anuratna/",
     },
-    { network: "facebook", label: "Facebook", handle: "Anuratna EXIM", href: null },
+    {
+      network: "facebook",
+      label: "Facebook",
+      handle: "Anuratna EXIM",
+      href: "https://www.facebook.com/anuratna.exim",
+    },
   ],
 };
 

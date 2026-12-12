@@ -59,8 +59,8 @@ How the form works:
    - set `NEXT_PUBLIC_STORY_VIDEO_CAPTIONS` to a WebVTT `.vtt` captions file. This is recommended if the video has speech.
 
 How the video works:
-- Two places on the homepage open the same video player: the hero's **Discover Our Story** button, and the play button over the image in the **Our Story** section (`public/images/story/our-story.webp`, set in `src/content/home.js`).
-- Without a video URL, **Discover Our Story** links to the About page and the Our Story image has no play button.
+- The video opens from the play button over the image in the homepage's **Our Story** section (`public/images/story/our-story.webp`, set in `src/content/home.js`).
+- Without a video URL, the Our Story image has no play button.
 - Cloudinary's `f_auto,q_auto` (automatic format and quality) is added to the URL, unless the URL already carries its own transformations.
 - No video data loads with the page. The video downloads when a visitor presses play, and it opens in an accessible modal player.
 

@@ -3,8 +3,7 @@ import { TextLink } from "@/components/ui/Button";
 import Pending from "@/components/ui/Pending";
 import Reveal from "@/components/motion/Reveal";
 import { cn } from "@/components/ui/cn";
-import { categoryHref, productCategories, productsInCategory } from "@/content/products";
-import { enquiryPaths } from "@/content/site";
+import { categoryEnquiryHref, categoryHref, productCategories, productsInCategory } from "@/content/products";
 
 /**
  * Every product category as a tile: name, summary and range, linking to its
@@ -39,7 +38,7 @@ export default function CategoryList({ className, headingLevel: Heading = "h3" }
                   <Pending>Product range to be confirmed</Pending>
                 )}
               </p>
-              <TextLink href={hasProducts ? categoryHref(category.slug) : enquiryPaths.b2b.href} className="mt-6">
+              <TextLink href={hasProducts ? categoryHref(category.slug) : categoryEnquiryHref(category.slug)} className="mt-6">
                 {hasProducts ? `Explore ${category.name.toLowerCase()}` : "Enquire about sourcing"}
               </TextLink>
             </Reveal>

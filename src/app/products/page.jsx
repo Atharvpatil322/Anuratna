@@ -17,6 +17,7 @@ import {
   products,
   productsInCategory,
   productsPage,
+  categoryEnquiryHref,
   productEnquiryHref,
   productHref,
 } from "@/content/products";
@@ -155,7 +156,7 @@ export default function ProductsPage() {
                     Tell us the product, specification, quantity and destination you need, and we’ll let you know what we
                     can source.
                   </p>
-                  <LinkButton href={enquiryPaths.b2b.href} className="mt-6">
+                  <LinkButton href={categoryEnquiryHref(category.slug)} className="mt-6">
                     Enquire about {category.name.toLowerCase()}
                   </LinkButton>
                 </div>

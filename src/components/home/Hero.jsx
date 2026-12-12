@@ -1,13 +1,11 @@
 import Image from "next/image";
-import { BadgeCheck, Globe, Leaf, Play, Sprout } from "lucide-react";
+import { BadgeCheck, Globe, Leaf, Sprout } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
 import LotusIcon from "@/components/ui/LotusIcon";
 import { LinkButton } from "@/components/ui/Button";
 import { LeafSprig } from "@/components/ui/Ornaments";
-import { StoryVideoButton } from "@/components/media/StoryVideo";
-import { getStoryVideo } from "@/lib/story-video";
-import { hero, story } from "@/content/home";
+import { hero } from "@/content/home";
 
 const icons = { leaf: Leaf, badge: BadgeCheck, lotus: LotusIcon, sprout: Sprout, globe: Globe };
 
@@ -29,7 +27,6 @@ function Highlights({ className }) {
 
 export default function Hero() {
   const [line1, line2] = hero.headline;
-  const video = getStoryVideo();
 
   return (
     <section aria-labelledby="hero-title" className="paper relative isolate overflow-hidden">
@@ -64,16 +61,6 @@ export default function Hero() {
             <LinkButton href={hero.primaryCta.href} size="lg">
               {hero.primaryCta.label}
             </LinkButton>
-            {/* Plays the story video when one is configured; otherwise links to the About page. */}
-            {video ? (
-              <StoryVideoButton video={video} title={story.video.title} variant="secondary" size="lg" className="bg-parchment/80">
-                {hero.secondaryCta.label}
-              </StoryVideoButton>
-            ) : (
-              <LinkButton href={hero.secondaryCta.href} variant="secondary" size="lg" icon={Play} className="bg-parchment/80">
-                {hero.secondaryCta.label}
-              </LinkButton>
-            )}
           </div>
         </div>
 

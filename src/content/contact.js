@@ -1,16 +1,25 @@
-/** Contact page options. */
+/**
+ * Contact page options.
+ *
+ * The form covers all of Anuratna's current and future activities (sourcing,
+ * export, import, private label, supplier partnerships) and any product, not
+ * only the listed range: visitors can pick a listed product or category, or
+ * describe anything else in "Other products or requirements".
+ */
 export const enquiryPathways = {
   b2b: {
     value: "b2b",
     label: "Business enquiry",
-    description: "Sourcing, export, import, wholesale, distribution and partnerships.",
+    description: "Sourcing, export, import, wholesale, private label and partnerships, for any product.",
     types: [
-      { value: "sourcing", label: "Sourcing / procurement" },
+      { value: "sourcing", label: "Sourcing / procurement (any product)" },
       { value: "export", label: "Export (buying from India)" },
       { value: "import", label: "Import into India" },
       { value: "wholesale", label: "Wholesale / bulk supply" },
       { value: "distribution", label: "Distribution" },
-      { value: "partnership", label: "Partnership / supplier" },
+      { value: "private-label", label: "Private label / custom packaging" },
+      { value: "supplier", label: "Become a supplier or producer partner" },
+      { value: "partnership", label: "Other business partnership" },
       { value: "product", label: "Product information" },
       { value: "general", label: "General enquiry" },
     ],

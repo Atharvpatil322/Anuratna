@@ -7,7 +7,7 @@ import { cn } from "@/components/ui/cn";
 import { getStaticFormsKey, submitToStaticForms } from "@/lib/staticforms";
 import { trackEvent } from "@/lib/analytics";
 import { businessTypes, enquiryPathways } from "@/content/contact";
-import { products } from "@/content/products";
+import { productCategories, productsInCategory } from "@/content/products";
 import { site } from "@/content/site";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -40,6 +40,18 @@ const inputClass = (invalid) =>
     "block w-full rounded-sm border bg-cream px-4 py-3 text-ink transition-colors placeholder:text-ink-soft/60 hover:border-ink-soft/60 focus:border-chilli",
     invalid ? "border-chilli" : "border-line",
   );
+
+/**
+ * Product choices: every listed product, plus each category that has no
+ * listed products yet (e.g. Agricultural Products), so the form keeps up with
+ * the catalogue as it grows.
+ */
+const productChoices = productCategories.flatMap((c) => {
+  const items = productsInCategory(c.slug);
+  return items.length
+    ? items.map((p) => ({ key: p.slug, value: p.name, label: p.name, product: p.slug }))
+    : [{ key: c.slug, value: c.name, label: c.name, category: c.slug }];
+});
 
 /** A product checkbox styled as a pill. */
 const productPillClass =
@@ -76,7 +88,7 @@ function Field({ id, label, required, error, hint, children }) {
  * Enquiry form with separate business (B2B) and personal (B2C) pathways.
  * A success message is shown only after Static Forms confirms the submission.
  */
-export default function ContactForm({ initialPathway = "b2b", initialProduct = null }) {
+export default function ContactForm({ initialPathway = "b2b", initialProduct = null, initialCategory = null }) {
   const uid = useId();
   const id = (name) => `${uid}-${name}`;
   const formRef = useRef(null);
@@ -84,7 +96,11 @@ export default function ContactForm({ initialPathway = "b2b", initialProduct = n
 
   const [pathway, setPathway] = useState(initialPathway);
   const [enquiryType, setEnquiryType] = useState(() =>
-    initialProduct ? (initialPathway === "b2b" ? "wholesale" : "product") : enquiryPathways[initialPathway].types[0].value,
+    initialProduct
+      ? initialPathway === "b2b"
+        ? "wholesale"
+        : "product"
+      : enquiryPathways[initialPathway].types[0].value,
   );
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
@@ -146,6 +162,7 @@ export default function ContactForm({ initialPathway = "b2b", initialProduct = n
       ...(isB2B && { company: text("company"), businessType: text("businessType"), quantity: text("quantity") }),
       location: text("location"),
       products: chosen.length ? chosen.join(", ") : "Not specified",
+      otherProducts: text("otherProducts"),
       message: text("message"),
     };
     // Drop empty optional fields.
@@ -323,7 +340,7 @@ export default function ContactForm({ initialPathway = "b2b", initialProduct = n
         </Field>
 
         {isB2B && (
-          <Field id={id("quantity")} label="Estimated quantity" hint="e.g. 50 kg per month">
+          <Field id={id("quantity")} label="Estimated quantity" hint="e.g. 500 kg per month, or one 20 ft container">
             <input id={id("quantity")} name="quantity" type="text" aria-describedby={describedBy("quantity", true)} className={inputClass(false)} />
           </Field>
         )}
@@ -333,32 +350,40 @@ export default function ContactForm({ initialPathway = "b2b", initialProduct = n
         <legend className="text-sm font-medium text-ink">
           Products you’re interested in <span className="font-normal text-ink-soft">(optional)</span>
         </legend>
+        <p className="mt-1 text-sm text-ink-soft">
+          Choose any that apply. You’re not limited to these: describe anything else below.
+        </p>
         <div className="mt-3 flex flex-wrap gap-3">
-          {products.map((p) => (
-            <label
-              key={p.slug}
-              className={productPillClass}
-            >
+          {productChoices.map((c) => (
+            <label key={c.key} className={productPillClass}>
               <input
                 type="checkbox"
                 name="products"
-                value={p.name}
-                defaultChecked={p.slug === initialProduct}
+                value={c.value}
+                defaultChecked={(c.product && c.product === initialProduct) || (c.category && c.category === initialCategory)}
                 className="size-4 accent-chilli focus-visible:outline-none"
               />
-              {p.name}
+              {c.label}
             </label>
           ))}
-          {/* For categories whose range isn't listed yet (e.g. agricultural products) */}
-          <label className={productPillClass}>
+        </div>
+
+        <div className="mt-6">
+          <Field
+            id={id("otherProducts")}
+            label="Other products or requirements"
+            hint="Looking for something not listed, including other food or non-food products? Tell us what it is and we’ll let you know whether we can source it."
+          >
             <input
-              type="checkbox"
-              name="products"
-              value="Other products (see message)"
-              className="size-4 accent-chilli focus-visible:outline-none"
+              id={id("otherProducts")}
+              name="otherProducts"
+              type="text"
+              maxLength={300}
+              placeholder="Product name, grade or specification"
+              aria-describedby={describedBy("otherProducts", true)}
+              className={inputClass(false)}
             />
-            Other products
-          </label>
+          </Field>
         </div>
       </fieldset>
 
@@ -370,7 +395,11 @@ export default function ContactForm({ initialPathway = "b2b", initialProduct = n
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={describedBy("message")}
-          placeholder={isB2B ? "Tell us about your requirements: products, specification, quantities, packaging and destination." : "How can we help?"}
+          placeholder={
+            isB2B
+              ? "Tell us about your requirements: products, specification, quantities, packaging, destination and timelines."
+              : "How can we help?"
+          }
           className={inputClass(errors.message)}
         />
       </Field>

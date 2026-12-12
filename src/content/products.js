@@ -239,6 +239,11 @@ export function productHref(slug) {
   return `/products/${slug}`;
 }
 
+/** Business enquiry link with this category pre-selected (for categories without listed products). */
+export function categoryEnquiryHref(slug) {
+  return `/contact?type=b2b&category=${slug}`;
+}
+
 /** Contact page link pre-filled for this product. `type`: "b2b" | "b2c" */
 export function productEnquiryHref(slug, type = "b2c") {
   return `/contact?type=${type}&product=${slug}`;
