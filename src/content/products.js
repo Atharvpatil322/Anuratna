@@ -21,6 +21,23 @@
  */
 
 /**
+ * Products page heading and introduction: Anuratna's own "Product Portfolio
+ * & Future Expansion" copy (brand brief), used as supplied.
+ */
+export const productsPage = {
+  eyebrow: "Product Portfolio",
+  title: "Our Products",
+  intro:
+    "Anuratna offers a growing portfolio of carefully sourced products to meet the evolving requirements of domestic and international markets.",
+  body: [
+    "Our journey begins with Indian spices and agricultural products. As we expand our sourcing network and global partnerships, we aim to introduce additional product categories and customized solutions based on customer demand.",
+  ],
+  // Rendered with a link to the business enquiry form.
+  customSourcing: "Customers can also contact us with specific sourcing requirements beyond our currently listed product portfolio.",
+  customSourcingCta: "Share a sourcing requirement",
+};
+
+/**
  * Product categories, in display order.
  * `tagline` is optional. `range` describes what the category covers, or is
  * `null` while Anuratna has not confirmed it.

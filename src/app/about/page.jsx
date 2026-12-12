@@ -252,13 +252,33 @@ export default function AboutPage() {
 
       {/* ---------- Mission & vision ---------- */}
       <section aria-label="Mission and vision" className="bg-ink py-20 text-cream sm:py-28">
-        <Container className="grid gap-14 md:grid-cols-2 md:gap-20">
-          {[about.mission, about.vision].map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.1}>
-              <Eyebrow tone="light">{item.title}</Eyebrow>
-              <p className="mt-6 font-display text-3xl leading-snug text-cream sm:text-4xl">{item.body}</p>
-            </Reveal>
-          ))}
+        <Container className="grid gap-16 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-cream/15">
+          {[about.mission, about.vision].map((item, i) => {
+            const id = `${item.title.toLowerCase().replace(/\W+/g, "-")}-title`;
+            return (
+              <Reveal key={item.title} delay={i * 0.1} className={i === 0 ? "lg:pr-16" : "lg:pl-16"}>
+                <Eyebrow as="h2" tone="light" className="font-sans">
+                  <span id={id}>{item.title}</span>
+                </Eyebrow>
+                <p className="mt-6 font-display text-2xl leading-snug text-cream sm:text-3xl">{item.body}</p>
+
+                <h3 className="mt-12 font-sans text-xs font-medium tracking-eyebrow text-gold-light uppercase">
+                  {item.listTitle}
+                </h3>
+                {item.listIntro && <p className="mt-3 text-cream/85">{item.listIntro}</p>}
+                <ol className="mt-5 divide-y divide-cream/15 border-y border-cream/15">
+                  {item.items.map((point, n) => (
+                    <li key={point} className="flex gap-5 py-4">
+                      <span aria-hidden="true" className="w-7 shrink-0 font-display text-xl leading-snug text-gold-light">
+                        {String(n + 1).padStart(2, "0")}
+                      </span>
+                      <span className="leading-relaxed text-cream/85">{point}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Reveal>
+            );
+          })}
         </Container>
       </section>
 

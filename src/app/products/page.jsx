@@ -12,13 +12,20 @@ import PackFacts from "@/components/products/PackFacts";
 import JsonLd from "@/components/seo/JsonLd";
 import { createMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
-import { productCategories, products, productsInCategory, productEnquiryHref, productHref } from "@/content/products";
+import {
+  productCategories,
+  products,
+  productsInCategory,
+  productsPage,
+  productEnquiryHref,
+  productHref,
+} from "@/content/products";
 import { enquiryPaths } from "@/content/site";
 
 export const metadata = createMetadata({
-  title: "Our Products — Spices & Agricultural Products from India",
+  title: "Our Products — Spices, Agricultural Products & Custom Sourcing",
   description:
-    "Spices and agricultural products sourced from India by Anuratna, starting with ginger, garlic and red chilli powders. Enquire for bulk, export or retail supply.",
+    "A growing portfolio of carefully sourced products for domestic and international markets, beginning with Indian spices and agricultural products.",
   path: "/products",
 });
 
@@ -81,10 +88,22 @@ export default function ProductsPage() {
     <>
       <PageHeader
         breadcrumbs={[{ name: "Our Products", href: "/products" }]}
-        eyebrow="Our Products"
-        title="Spices & agricultural products"
-        intro="Our first categories, sourced from India through our grassroots network. Explore each product, or tell us what you need and we’ll source it to your specification."
+        eyebrow={productsPage.eyebrow}
+        title={productsPage.title}
+        intro={productsPage.intro}
       >
+        <div className="mt-5 max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">
+          {productsPage.body.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+          <p>
+            {productsPage.customSourcing}{" "}
+            <Link href={enquiryPaths.b2b.href} className="font-medium whitespace-nowrap text-chilli underline underline-offset-4 hover:decoration-2">
+              {productsPage.customSourcingCta}
+            </Link>
+          </p>
+        </div>
+
         {/* Jump links to each category */}
         <ul className="mt-8 flex flex-wrap gap-3">
           {productCategories.map((c) => (
@@ -155,11 +174,12 @@ export default function ProductsPage() {
             For businesses
           </Eyebrow>
           <h2 id="business-title" className="mt-5 text-4xl sm:text-5xl">
-            Sourcing for your business?
+            Have a specific sourcing requirement?
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            We welcome enquiries from importers, distributors, wholesalers, retailers and food manufacturers, in India and
-            worldwide. Tell us which products you need, with quantities, packaging and destination, and we’ll get back to you.
+            We welcome enquiries from importers, distributors, wholesalers, food manufacturers, retailers and private-label
+            businesses, in India and worldwide. Tell us which products you need, including products beyond our current
+            portfolio, with quantities, packaging and destination, and we’ll get back to you.
           </p>
           <p className="mt-5">
             <Pending>Bulk pack sizes and minimum order quantities to be confirmed</Pending>

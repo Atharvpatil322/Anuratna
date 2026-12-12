@@ -7,8 +7,7 @@
  *
  * `story.body` is Anuratna's own "Our Story" copy (brand brief, section 3),
  * used as supplied. `storyElements` presents the four elements the brief
- * says the story must communicate. `mission` and `vision` are drawn from the
- * same copy.
+ * says the story must communicate.
  *
  * NOT INVENTED: founding year, sourcing regions, partner counts and company
  * history are left as `null` and render as placeholders until Anuratna
@@ -138,12 +137,34 @@ export const about = {
     ],
   },
 
+  // Mission and vision statements and their lists are Anuratna's own copy
+  // (brand brief, "Our Mission" and "Our Vision"), used as supplied.
   mission: {
     title: "Our Mission",
-    body: "To bridge the gap between local producers and international markets, combining strong local sourcing relationships with international supply chain expertise.",
+    body: "To connect local producers and global markets through ethical sourcing, consistent quality, transparent trade practices and reliable supply chain solutions, while creating sustainable value for our customers, suppliers and farming communities.",
+    listTitle: "Supporting mission pillars",
+    listIntro: null,
+    items: [
+      "Enable Indian farmers and producers to access international opportunities.",
+      "Deliver products that meet customer-specific quality requirements.",
+      "Build dependable and transparent supply chains.",
+      "Offer commercially competitive sourcing solutions.",
+      "Develop long-term relationships across international markets.",
+      "Create value through both exports and imports.",
+    ],
   },
   vision: {
     title: "Our Vision",
-    body: "To build a diversified global trading company that creates value for farmers, producers, suppliers and customers across borders.",
+    body: "To become a globally trusted and diversified international trading company, connecting businesses, products and opportunities across borders while contributing to the growth of Indian producers and the global trade ecosystem.",
+    listTitle: "Long-term strategic ambition",
+    listIntro: "Anuratna aims to:",
+    items: [
+      "Establish a strong presence across international markets.",
+      "Develop a diversified export and import portfolio.",
+      "Build a dependable network of farmers, manufacturers and suppliers.",
+      "Become a preferred sourcing partner for international businesses.",
+      "Create long-term economic opportunities for local communities.",
+      "Build a globally recognized Indian enterprise founded on integrity and excellence.",
+    ],
   },
 };
