@@ -67,6 +67,7 @@ const organizationSchema = {
       name: site.name,
       alternateName: site.fullName,
       ...(site.legalName && { legalName: site.legalName }),
+      ...(site.foundingYear && { foundingDate: site.foundingYear }),
       founder: { "@type": "Person", name: about.founder.name, jobTitle: about.founder.role },
       description: site.description,
       url: absoluteUrl("/"),

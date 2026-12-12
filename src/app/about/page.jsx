@@ -29,7 +29,6 @@ const pendingFacts = [
   ["Founder", `${about.founder.name}, ${about.founder.role}`],
   ["Based in", about.story.location],
   ["Product categories", about.story.categories],
-  ["Sourcing regions", about.story.sourcing],
 ];
 
 export default function AboutPage() {

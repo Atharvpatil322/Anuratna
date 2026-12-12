@@ -34,7 +34,7 @@ export const site = {
 
   // --- To be confirmed by Anuratna --------------------------------------
   legalName: null,
-  foundingYear: null,
+  foundingYear: "2026",
   contact: {
     email: "sales@anuratna.com",
     // The phone number is deliberately not shown on the site: visitors reach

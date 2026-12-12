@@ -65,9 +65,7 @@ export const about = {
     ],
     location: "Pune, Maharashtra, India",
     categories: "Spices & Agricultural Products",
-    // To be supplied by Anuratna:
-    foundingYear: null,
-    sourcing: null,
+    foundingYear: "2026",
   },
 
   /**

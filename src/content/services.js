@@ -120,3 +120,17 @@ export const audiences = [
   "Restaurants, caterers and food service",
   "Businesses in India sourcing from abroad",
 ];
+
+/** Section headings for the What We Do page (these sections appear only there). */
+export const strengthsSection = {
+  eyebrow: "Why Anuratna",
+  title: "A partner you can build a supply chain on",
+  intro:
+    "What sets us apart is how we work: close to the source in India, focused on quality, and organised from the first order to the last delivery.",
+  cta: { label: "Our approach to quality", href: "/quality" },
+};
+
+export const processSection = {
+  eyebrow: "How We Work",
+  title: "From source to shipment",
+};

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Eyebrow from "@/components/ui/Eyebrow";
-import Pending from "@/components/ui/Pending";
 import { LinkButton } from "@/components/ui/Button";
 import { LeafSprig, OrnamentDivider } from "@/components/ui/Ornaments";
 import MotifList from "@/components/ui/MotifList";
@@ -176,9 +175,6 @@ export default function ProductsPage() {
             We welcome enquiries from importers, distributors, wholesalers, food manufacturers, retailers and private-label
             businesses, in India and worldwide. Tell us which products you need, including products beyond our current
             portfolio, with quantities, packaging and destination, and we’ll get back to you.
-          </p>
-          <p className="mt-5">
-            <Pending tone="light">Bulk pack sizes and minimum order quantities to be confirmed</Pending>
           </p>
           <OrnamentDivider tone="light" className="my-10" />
           <LinkButton href={enquiryPaths.b2b.href} variant="light" size="lg">

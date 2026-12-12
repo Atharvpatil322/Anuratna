@@ -10,7 +10,7 @@ import NumberedPoints from "@/components/sections/NumberedPoints";
 import EnquiryBand from "@/components/sections/EnquiryBand";
 import CategoryList from "@/components/products/CategoryList";
 import { createMetadata } from "@/lib/seo";
-import { audiences, services, strengths, tradeProcess } from "@/content/services";
+import { audiences, processSection, services, strengths, strengthsSection, tradeProcess } from "@/content/services";
 import { enquiry } from "@/content/home";
 
 export const metadata = createMetadata({
@@ -40,7 +40,7 @@ export default function WhatWeDoPage() {
 
       <FarmerConnections cta={null} />
 
-      <ProcessSteps id="process-title" eyebrow="How We Work" title="From source to shipment" steps={tradeProcess} />
+      <ProcessSteps id="process-title" {...processSection} steps={tradeProcess} />
 
       {/* ---------- Who we work with + what we trade ---------- */}
       <section aria-labelledby="audiences-title" className="bg-cream py-20 sm:py-28">
@@ -56,7 +56,7 @@ export default function WhatWeDoPage() {
         </Container>
       </section>
 
-      <NumberedPoints id="strengths-title" eyebrow="Why Anuratna" title="Why partners choose us" points={strengths} theme="ink" />
+      <NumberedPoints id="strengths-title" {...strengthsSection} points={strengths} theme="ink" />
 
       <EnquiryBand {...enquiry} waveFrom="bg-ink" />
     </>

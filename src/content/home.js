@@ -74,19 +74,6 @@ export const story = {
   video: { title: "The Anuratna story" },
 };
 
-export const strengthsIntro = {
-  eyebrow: "Why Anuratna",
-  title: "A partner you can build a supply chain on",
-  intro:
-    "What sets us apart is how we work: close to the source in India, focused on quality, and organised from the first order to the last delivery.",
-  cta: { label: "Our approach to quality", href: "/quality" },
-};
-
-export const journey = {
-  eyebrow: "How We Work",
-  title: "From source to shipment",
-};
-
 export const journalPreview = {
   eyebrow: "Recipes & Spice Journal",
   title: "Stories from the spice kitchen",

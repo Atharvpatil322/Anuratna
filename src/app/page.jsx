@@ -5,11 +5,8 @@ import FeaturedProducts from "@/components/home/FeaturedProducts";
 import BrandStory from "@/components/home/BrandStory";
 import JournalPreview from "@/components/home/JournalPreview";
 import FarmerConnections from "@/components/sections/FarmerConnections";
-import NumberedPoints from "@/components/sections/NumberedPoints";
-import ProcessSteps from "@/components/sections/ProcessSteps";
 import EnquiryBand from "@/components/sections/EnquiryBand";
-import { enquiry, journey, strengthsIntro } from "@/content/home";
-import { strengths, tradeProcess } from "@/content/services";
+import { enquiry } from "@/content/home";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -27,8 +24,6 @@ export default function HomePage() {
       <FarmerConnections />
       <TradeServices />
       <FeaturedProducts />
-      <NumberedPoints id="strengths-title" {...strengthsIntro} points={strengths} theme="paper" />
-      <ProcessSteps id="journey-title" {...journey} steps={tradeProcess} className="bg-cream" />
       <BrandStory />
       <JournalPreview />
       <EnquiryBand {...enquiry} />
