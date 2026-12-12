@@ -148,11 +148,8 @@ export default function ProductsPage() {
                   ))}
                 </ol>
               ) : (
-                <div className="mt-12 max-w-2xl rounded-sm border border-dashed border-ochre-deep/40 bg-cream/60 p-8">
-                  <p className="text-lg text-ink">
-                    <Pending>Product range to be confirmed</Pending>
-                  </p>
-                  <p className="mt-3 text-ink-soft">
+                <div className="mt-12 max-w-2xl border-t-2 border-gold pt-6">
+                  <p className="text-lg text-ink-soft">
                     Tell us the product, specification, quantity and destination you need, and we’ll let you know what we
                     can source.
                   </p>

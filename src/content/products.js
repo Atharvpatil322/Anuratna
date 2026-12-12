@@ -58,7 +58,7 @@ export const productCategories = [
     summary:
       "Agricultural produce sourced from India through our grassroots network, to your specification. Tell us what you need and we’ll tell you what we can supply.",
     // To be supplied by Anuratna: the products in this category.
-    range: null,
+    range: null, // Not shown until set: add the range here once confirmed.
   },
 ];
 

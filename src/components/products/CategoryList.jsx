@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { TextLink } from "@/components/ui/Button";
-import Pending from "@/components/ui/Pending";
 import Reveal from "@/components/motion/Reveal";
 import { cn } from "@/components/ui/cn";
 import { categoryEnquiryHref, categoryHref, productCategories, productsInCategory } from "@/content/products";
@@ -28,16 +27,12 @@ export default function CategoryList({ className, headingLevel: Heading = "h3" }
                 <p className="mt-2 font-display text-xl text-olive italic">{category.tagline}</p>
               )}
               <p className="mt-4 leading-relaxed text-ink-soft">{category.summary}</p>
-              <p className="mt-4 text-sm">
-                {category.range ? (
-                  <>
-                    <span className="font-medium tracking-wide text-ink uppercase">Range: </span>
-                    <span className="text-ink-soft">{category.range}</span>
-                  </>
-                ) : (
-                  <Pending>Product range to be confirmed</Pending>
-                )}
-              </p>
+              {category.range && (
+                <p className="mt-4 text-sm">
+                  <span className="font-medium tracking-wide text-ink uppercase">Range: </span>
+                  <span className="text-ink-soft">{category.range}</span>
+                </p>
+              )}
               <TextLink href={hasProducts ? categoryHref(category.slug) : categoryEnquiryHref(category.slug)} className="mt-6">
                 {hasProducts ? `Explore ${category.name.toLowerCase()}` : "Enquire about sourcing"}
               </TextLink>
